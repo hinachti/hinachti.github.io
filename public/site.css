@@ -50,7 +50,16 @@ html {
 
 /* A safety net under the rule above: nothing on the page may widen it past the
    screen. clip, not hidden, so the page does not become a scroll container
-   and position: sticky keeps working. */
+   and position: sticky keeps working.
+
+   The body must clip too, never hide. Once the root is not `visible`, the
+   body's own overflow is no longer handed to the viewport: with
+   overflow-x: hidden the body became a scroll container itself (its other
+   axis computes to auto), every sticky section stuck to a box that never
+   scrolls, and the reel slid away, leaving two screens of empty dark (live
+   from 3 November to 5 December 2026). The `hidden` line stays for browsers
+   without clip (Safari before 16): there the root's clip is dropped as well,
+   and the body's hidden goes to the viewport as it always did. */
 html { overflow-x: clip; }
 
 body {
@@ -62,6 +71,7 @@ body {
   line-height: 1.75;
   font-weight: 300;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
