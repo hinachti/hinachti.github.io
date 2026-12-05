@@ -427,8 +427,13 @@ h2 {
               background 0.18s ease, box-shadow 0.18s ease, opacity 0.25s ease;
 }
 .nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.nav.prev { inset-inline-end: -6px; }
-.nav.next { inset-inline-start: -6px; }
+/* Each arrow stands on the side of what it brings in, and points there. The
+   strip runs right to left: the first screen is at the right edge and the
+   rest wait on the left, so "next" is the left arrow. They stood the other
+   way round until 5 December 2026: the one visible arrow sat on the first
+   screenshot and pointed away from all the others. */
+.nav.prev { inset-inline-start: -6px; }
+.nav.next { inset-inline-end: -6px; }
 
 .nav:hover {
   transform: scale(1.09);
@@ -444,13 +449,13 @@ h2 {
 .gallery:not(.touched) .nav.next:not(:disabled) { animation: nudge 2.6s ease-in-out infinite; }
 @keyframes nudge {
   0%, 62%, 100% { transform: none; }
-  78% { transform: translateX(4px); }
+  78% { transform: translateX(-4px); }
 }
 
 @media (max-width: 720px) {
   .nav { width: 44px; height: 44px; top: 160px; }
-  .nav.prev { inset-inline-end: 0; }
-  .nav.next { inset-inline-start: 0; }
+  .nav.prev { inset-inline-start: 0; }
+  .nav.next { inset-inline-end: 0; }
 }
 
 .shot {
@@ -503,6 +508,35 @@ h2 {
   margin: 14px 0 8px;
 }
 .card p { margin: 0; color: var(--dim); font-size: 0.97rem; }
+
+/* What the release family brought (tools/build.py HIGHLIGHTS): three short
+   cards above the folded release notes, in the feature cards' own dress. */
+.news {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.news-item {
+  background: linear-gradient(180deg, var(--surface), rgba(23, 20, 15, 0.4));
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.news-item b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--dawn);
+  margin-bottom: 6px;
+}
+.news-item p { margin: 0; color: var(--dim); font-size: 0.97rem; }
+@media (max-width: 760px) {
+  .news { grid-template-columns: 1fr; }
+}
+/* The release rows stand under the cards, so they take the cards' width. */
+#updates .faq { max-width: none; }
 .card svg { width: 26px; height: 26px; stroke: var(--dawn); fill: none; stroke-width: 1.6; }
 
 /* --------------------------------------------------------- the quiet list */
@@ -584,10 +618,18 @@ h2 {
 }
 .testers h2 { margin-top: 0; }
 .testers .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+/* On a phone each button takes a whole row, its words centred. Side by side
+   the gold one broke into two lines pushed to one side of its own pill. */
+@media (max-width: 560px) {
+  .testers .row a { flex: 1 1 100%; justify-content: center; text-align: center; padding-inline: 18px; }
+}
 
 /* --------------------------------------------------------- faq */
 
 .faq { display: grid; gap: 10px; max-width: 860px; }
+/* Room for the gold rule under a heading: with nothing between the two, the
+   rule lay exactly on the first row's top border. */
+h2 + .faq { margin-top: 26px; }
 details {
   background: var(--surface);
   border: 1px solid var(--line-soft);
@@ -615,6 +657,13 @@ summary::after {
 }
 details[open] summary::after { transform: rotate(45deg); }
 details p { margin: 0 0 18px; color: var(--dim); font-size: 0.97rem; }
+
+/* A release row's label, as one piece: the version, and its day beside it,
+   quieter. The summary pushes its children to the two ends of the row, so
+   the label has to be a single child. */
+.rel { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.rel b { font-weight: 600; }
+.rel-date { color: var(--faint); font-size: 0.88rem; font-weight: 400; }
 
 /* --------------------------------------------------------- footer */
 
@@ -666,7 +715,9 @@ footer a { color: var(--dim); }
 }
 .closing-card h2 { margin-bottom: 10px; }
 .closing-card > p { color: var(--dim); margin: 0 auto 26px; max-width: 40ch; }
-.closing-card .closing-note { color: var(--faint); font-size: 0.86rem; margin: 18px 0 0; }
+/* auto at the sides: the paragraph is 40ch wide, and without them it kept
+   to the right edge of the card while everything above it was centred. */
+.closing-card .closing-note { color: var(--faint); font-size: 0.86rem; margin: 18px auto 0; }
 
 /* ------------------------------------------------- sticky download bar */
 
@@ -795,9 +846,12 @@ footer a { color: var(--dim); }
 .reel-steps li.on b { color: var(--text); }
 
 .reel-hint { color: var(--faint); font-size: 0.85rem; margin: 22px 0 0; }
+/* The gap is a margin: an inline-block drops a space that leads its content,
+   and the arrow sat glued to the last word. */
 .js .reel-hint::after {
-  content: ' ↓';
+  content: '↓';
   display: inline-block;
+  margin-inline-start: 6px;
   animation: hint 2.2s ease-in-out infinite;
 }
 @keyframes hint {
@@ -863,7 +917,6 @@ footer a { color: var(--dim); }
    --in       the phone straightening as the story starts
    --reel     how far through the section the reader is
    --note     the reminder, in and then out before the button is pressed
-   --streak   the streak line, once the day is marked
    Nothing below moves without the script, or for a reader who asked for less
    motion: the defaults are the still picture. */
 .reel-phone {
@@ -891,14 +944,16 @@ footer a { color: var(--dim); }
   box-shadow: 0 0 10px rgba(224, 169, 74, 0.45);
 }
 
-.reel-note,
-.reel-streak {
+/* The one layer over the recording. A green pill used to rise over the foot
+   of the phone once the day was marked, saying «הונח היום · 5 ימים ברצף»: it
+   lay on the «קרא תהילים» row of the day shelf, at the very step whose words
+   point to that row, and repeated the status row the recording already
+   shows. The recording says it by itself. */
+.reel-note {
   position: absolute;
   z-index: 2;
   pointer-events: none;
   margin: 0;
-}
-.reel-note {
   top: -3%;
   inset-inline: -13%;
   display: flex;
@@ -922,29 +977,18 @@ footer a { color: var(--dim); }
 .reel-note-title { font-size: 0.92rem; font-weight: 600; color: var(--text); }
 .reel-note-text { font-size: 0.8rem; color: var(--dim); }
 
-.reel-streak {
-  bottom: 16%;
-  left: 50%;
-  white-space: nowrap;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--text);
-  background: linear-gradient(rgba(132, 165, 92, 0.18), rgba(132, 165, 92, 0.18)), rgba(23, 20, 15, 0.9);
-  border: 1px solid rgba(132, 165, 92, 0.5);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 26px rgba(132, 165, 92, 0.28);
-  opacity: var(--streak, 0);
-  transform:
-    translateX(-50%)
-    translateY(calc((1 - var(--streak, 0)) * 34px))
-    scale(calc(0.9 + var(--streak, 0) * 0.1));
-}
-.reel-streak span { color: var(--done); font-weight: 700; }
+/* Still: the layer belongs to the motion, so it stays out of the picture. */
+.reel-still .reel-note { display: none; }
 
-/* Still: the layers belong to the motion, so they stay out of the picture. */
-.reel-still .reel-note,
-.reel-still .reel-streak { display: none; }
+/* Still (reduced motion, data saver): nothing plays, so nothing is pinned. The
+   section is as tall as what it holds, every step reads at once, and the hint
+   that promises a scroll is gone. Pinned, a reader who asked for less motion
+   scrolled two and a half screens past a picture that never changed, with all
+   three steps left in their dimmed state. */
+.reel.reel-still { height: auto; }
+.reel-still .reel-sticky { position: static; height: auto; overflow: visible; padding-block: 60px; }
+.reel-still .reel-steps li { opacity: 1; color: var(--dim); }
+.reel-still .reel-hint { display: none; }
 
 @media (min-width: 900px) {
   .reel-inner { grid-template-columns: 1fr auto; gap: 60px; justify-items: start; }
@@ -960,7 +1004,7 @@ footer a { color: var(--dim); }
   .reel-steps { text-align: start; }
   /* The words sit above the phone here, so it gets what height they leave,
      less the download bar that follows the reader along the bottom. */
-  .reel-phone { width: min(230px, 54vw, calc((100svh - 340px) * 0.474)); }
+  .reel-phone { width: min(230px, 54vw, calc((100svh - 380px) * 0.474)); }
   /* Three steps stacked would push the phone off the screen, so on a phone
      they share one place and each takes over from the last. */
   .js .reel:not(.reel-still) .reel-steps li {
@@ -987,9 +1031,12 @@ footer a { color: var(--dim); }
 
 .stats-band { padding-block: 30px 10px; }
 
+/* Six figures in rows of two, three or six, so none is ever left alone on a
+   row. Fitting as many as the width allowed gave five figures a lone
+   «0 פרסומות» on a phone, and would give six a 4 + 2 or a 5 + 1 on a tablet. */
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   padding: 24px 18px;
   border: 1px solid var(--line-soft);
@@ -1007,6 +1054,8 @@ footer a { color: var(--dim); }
   font-variant-numeric: tabular-nums;
 }
 .stat span { font-size: 0.86rem; color: var(--faint); }
+@media (min-width: 560px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .stats { grid-template-columns: repeat(6, 1fr); } }
 
 /* --------------------------------------------------------- motion */
 
@@ -1123,13 +1172,25 @@ summary:hover { color: var(--dawn); }
   to { opacity: 1; transform: none; }
 }
 
+/* Asked for less motion: every animation runs once, at once, and stops.
+   Cutting only the duration left the endless ones (the button's sheen, the
+   icon's breath, the drifting path, the halo, the hint and the arrow's nudge)
+   looping thousands of times a second. */
 @media (prefers-reduced-motion: reduce) {
   .film[open] { animation: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+  /* The sheen is only its movement: at rest it would lie on the button as a
+     pale band. */
+  .btn::before { display: none; }
+  /* Tied to the strip's scroll rather than to time, so the rule above does
+     not reach it. */
+  .js .shot img { animation: none; }
   .js .reveal { opacity: 1; transform: none; }
 }
 
@@ -1470,6 +1531,10 @@ summary:hover { color: var(--dawn); }
 .prose .guide-title { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: var(--text); }
 .prose .guide-text { color: var(--dim); font-size: 0.95rem; }
 .prose .guide-title::after { content: ' ←'; color: var(--dawn); font-family: var(--sans); font-size: 0.95rem; }
-@media (min-width: 720px) { .prose .guides { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 720px) {
+  .prose .guides { grid-template-columns: 1fr 1fr; }
+  /* An odd last card takes the whole row rather than half of it beside a hole. */
+  .prose .guide:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 @media (prefers-reduced-motion: reduce) { .prose .guide { transition: none; } .prose .guide:hover { transform: none; } }
 

@@ -15,6 +15,7 @@ build runs at publish time and the page asks no third party for anything.
 from datetime import datetime, timezone
 import html
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -37,7 +38,7 @@ CONTACT_EMAIL = ""
 
 CONTACT_FALLBACK = (
     'כל שאלה, גם על הפרטיות, אפשר לשלוח דרך <a href="/#contact">טופס יצירת הקשר</a> '
-    "באתר, או מתוך האפליקציה: תפריט ← כתבו לנו."
+    "באתר, או מתוך האפליקציה: «כתוב לנו», בתחתית התפריט."
 )
 
 # Google Play closed testing. Fill both in once the closed track is open, and
@@ -56,15 +57,18 @@ MONTHS = [
 ]
 
 # Caption and alt text per screenshot, in the order they appear.
+# The pictures are the app at 2.0.2 (store/screenshots in the app's repo, by
+# tools/make-assets.py); each alt says what its picture shows, so they change together.
 SHOTS = [
-    ("morning", "הבוקר", "מסך הבוקר: השעה, השבוע האחרון, הזמן שנותר עד סוף זמן תפילה וכפתור «הנחתי»"),
-    ("done", "אחרי הדיווח", "אותו מסך אחרי הדיווח: «הונח היום · 3 ימים ברצף», והשמש על מסלול היום"),
-    ("order", "סדר ההנחה", "סדר הנחת תפילין: בחירת נוסח אשכנז, ספרד או חב״ד, והברכות בניקוד מלא"),
-    ("parsha", "פרשת השבוע", "פרשת השבוע «ויצא», עם הסבר קצר בעברית של ימינו לכל עלייה"),
-    ("calendar", "לוח השנה", "לוח שנה לנובמבר 2026 עם התאריך העברי בכל יום, והימים שהונח מסומנים בירוק"),
-    ("history", "ההיסטוריה שלי", "ההיסטוריה: חמישה ימים שהונח, יום שפוספס, שלושה ימים ברצף, ורשימת 30 הימים האחרונים"),
-    ("psalms", "תהילים", "תהילים: כל 150 הפרקים ברשימה, עם חיפוש לפי מספר פרק"),
-    ("psalm", "פרק מנוקד", "תהילים פרק יג בניקוד מלא, פסוק בכל שורה"),
+    ("morning", "הבוקר", "מסך הבוקר: השעה, שבעת הימים האחרונים, הזמן שנותר עד השקיעה וכפתור «הנחתי»"),
+    ("done", "אחרי הדיווח", "אותו מסך אחרי לחיצה אחת: «הונח היום · 5 ימים ברצף» עם «ביטול», השמש על מסלול היום, ומתחת תהילים ופרשת השבוע"),
+    ("order", "סדר ההנחה", "סדר הנחת תפילין: בחירת נוסח אשכנז, ספרד או חב״ד, הברכות בניקוד מלא, וכפתור לגודל האותיות"),
+    ("parsha", "פרשת השבוע", "פרשת השבוע: שם הפרשה, זמני הדלקת הנרות וצאת השבת, והסבר קצר בעברית של ימינו לכל עלייה"),
+    ("calendar", "לוח השנה", "לוח שנה עם התאריך העברי בכל יום: ימים שהונח מסומנים ב־✓, יום שלא הונח ב־✕, ושבתות וחגים בקו"),
+    ("history", "ההיסטוריה שלי", "ההיסטוריה שלי: ימים ברצף, כמה הונח וכמה פוספס, כפתור «שתף את הרצף» ורשימת 30 הימים האחרונים"),
+    ("psalms", "תהילים", "תהילים: החלוקה של היום למעלה, ארבע דרכים לקרוא (כל הפרקים, לפי השבוע, לפי החודש, לפי עניין) ורשימת הפרקים"),
+    ("refuah", "לרפואה", "תהילים לרפואה: קריאה מודרכת לרפואת חולה, עם שמו בתוך התפילה ופסוקים לפי אותיות השם"),
+    ("psalm", "פרק מנוקד", "תהילים פרק כג בניקוד מלא, פסוק בכל שורה, עם בחירת גודל האותיות"),
 ]
 
 # Template and folder of the guides page and of each article it lists, in the
@@ -87,9 +91,9 @@ FAQ = [
     ),
     (
         "למה היא לא בחנות של גוגל?",
-        "היא בדרך לשם. גוגל דורשת מחשבון מפתח חדש שתים עשרה אנשים יבדקו את האפליקציה ארבעה עשר "
-        "יום ברצף לפני שמותר לפרסם אותה לכולם. עד שזה יושלם, מתקינים אותה מכאן, וזו בדיוק אותה "
-        "אפליקציה.",
+        "היא בדרך לשם. גוגל דורשת מחשבון מפתח חדש ששנים עשר אנשים יבדקו את האפליקציה ארבעה עשר "
+        "יום ברצף לפני שמותר לפרסם אותה לכולם. עד שזה יושלם, מתקינים אותה מכאן. זו אותה "
+        "אפליקציה, ובגרסה שכאן יש גם חסימת אפליקציות ועדכונים מתוך האפליקציה.",
     ),
     (
         "בטוח להתקין קובץ APK?",
@@ -107,7 +111,7 @@ FAQ = [
         "האפליקציה עוקבת אחריי?",
         "לא. אין חשבון, אין הרשמה, אין אנליטיקה ואין מזהה משתמש. ההיסטוריה נשמרת במכשיר שלך. "
         "הגרסה שתגיע לחנות נבנית בלי הרשאת אינטרנט בכלל, והגרסה שמורידים כאן ניגשת לרשת רק "
-        "לבדיקת עדכונים.",
+        "לבדיקת עדכונים, ומזדהה בבקשה רק בשם האפליקציה, בלי דגם הטלפון.",
     ),
     (
         "איזה אנדרואיד צריך?",
@@ -116,8 +120,15 @@ FAQ = [
     (
         "היא נועלת לי את הטלפון?",
         "רק אם תבחר בזה. כברירת מחדל היא מזכירה בהתראה ובווידג׳ט ולא חוסמת כלום. מי שרוצה יכול "
-        "להפעיל בהגדרות מצב שבו האפליקציה היא מסך הבית ונפתחת אחרי הדיווח, וגם אז אפשר לבטל "
-        "בכל רגע.",
+        "להפעיל בהגדרות מצב שבו האפליקציה היא מסך הבית ונפתחת אחרי הדיווח, או לחסום רק "
+        "אפליקציות שבחר, וגם אז אפשר לבטל בכל רגע.",
+    ),
+    (
+        "לחצתי «הנחתי» בטעות. מה עושים?",
+        "לוחצים «ביטול». אחרי לחיצה באפליקציה הוא מופיע ליד «הונח היום», ואחרי לחיצה בהתראה, "
+        "בהתראה שמאשרת את הרישום. הוא נשאר רבע שעה, ומחזיר את היום ואת התזכורות שלו. כשהאפליקציה "
+        "היא מסך הבית שלך, וגם בכפתור שבווידג׳ט, היא שואלת לפני שהיא רושמת, ולכן אין שם «ביטול». "
+        "בכל מקרה אפשר לתקן את היום בלוח השנה: מקישים על היום ובוחרים «לא הנחתי».",
     ),
     (
         "מה קורה להיסטוריה שלי אם אחליף טלפון?",
@@ -131,8 +142,9 @@ FAQ = [
     ),
     (
         "מצאתי טעות, או שיש לי רעיון",
-        "יופי, זה בדיוק מה שעוזר עכשיו. אפשר לכתוב לכתובת שבמדיניות הפרטיות, ואם זו טעות בטקסט "
-        "או בזמנים, כדאי לצרף צילום מסך.",
+        "יופי, זה בדיוק מה שעוזר עכשיו. אפשר לכתוב בטופס «כתבו לנו» שבהמשך העמוד, או מתוך "
+        "האפליקציה: «כתוב לנו», בתחתית התפריט. אם זו טעות בטקסט או בזמנים, כדאי לכתוב באיזה מסך "
+        "היא, באיזה תאריך ובאיזו עיר.",
     ),
 ]
 
@@ -185,14 +197,76 @@ def history(current: str, keep: int = 4) -> list[dict]:
     return out
 
 
-def updates_html(current: str) -> str:
-    """Earlier releases, folded, under the current one's notes."""
+def notes_body(notes: str, version: str) -> str:
+    """The notes without their opening «גרסה 2.0.2. ».
+
+    In the app's update card that opening is the only place the version is
+    named. On the page every set of notes stands under a line that already
+    names it, and the same words twice in a row read as a mistake. Only an
+    opening that names this very version is taken off («גרסה 2.0.» for 2.0.0
+    as well).
+    """
+    found = re.match(r"גרסה\s+(\d+(?:\.\d+)*)\.\s+", notes)
+    if found and (version == found.group(1) or version.startswith(found.group(1) + ".")):
+        return notes[found.end():]
+    return notes
+
+
+# What a release family brought, in three short cards, for a visitor who reads
+# no release notes. Keyed by major.minor, so a patch release keeps its family's
+# cards and its own small note folds into the rows under them. Every sentence
+# is true of the app as released; a family with no entry gets no cards and the
+# page leads with the latest notes, as it did before.
+HIGHLIGHTS = {
+    "2.0": [
+        ("לחיצה אחת",
+         "לוחצים «הנחתי» והיום נרשם מיד, ויש «ביטול» לרבע שעה. כשהאפליקציה היא מסך הבית שלך, וגם בכפתור שבווידג׳ט, היא עדיין שואלת קודם."),
+        ("אחרי ההנחה",
+         "במסך הראשי מחכים תהילים של היום ופרשת השבוע."),
+        ("לרפואה",
+         "בתהילים, תחת «לפי עניין»: קריאה מודרכת לרפואת חולה, עם שמו בתוך התפילה. השם נשאר בטלפון בלבד."),
+    ],
+}
+
+
+def family(version: str) -> str:
+    return ".".join(version.split(".")[:2])
+
+
+def news_html(rel: dict) -> str:
+    """The top of «עדכונים אחרונים»: the family's cards, or the latest notes when it has none."""
+    items = HIGHLIGHTS.get(family(rel["version"]))
+    if not items:
+        return (
+            f'<p class="eyebrow reveal">עדכונים אחרונים · גרסה {html.escape(rel["version"])} · {html.escape(rel["date_he"])}</p>\n'
+            f'    <p class="lead reveal">{html.escape(notes_body(rel["notes"], rel["version"]))}</p>'
+        )
+    cards = "\n".join(
+        f'      <div class="news-item"><b>{html.escape(title)}</b><p>{html.escape(text)}</p></div>'
+        for title, text in items
+    )
+    return (
+        f'<p class="eyebrow reveal">חדש בגרסה {html.escape(family(rel["version"]))}</p>\n'
+        f'    <div class="news reveal">\n{cards}\n    </div>'
+    )
+
+
+def updates_html(rel: dict) -> str:
+    """The releases, folded: the earlier ones, and first the current one when the family's cards lead."""
+    current = rel["version"]
     rows = []
-    for rel in history(current):
+    listed = history(current)
+    if family(current) in HIGHLIGHTS:
+        listed = [{"version": current, "notes": rel["notes"], "date_he": rel["date_he"]}] + listed
+    for rel in listed:
+        # One label, not three loose pieces: the summary is a flex row that
+        # pushes its children apart, and «גרסה», the number and the date used
+        # to be three children, spread across the whole row.
         rows.append(
             f"      <details>\n"
-            f"        <summary>גרסה <bdi>{html.escape(rel['version'])}</bdi> · {html.escape(rel['date_he'])}</summary>\n"
-            f"        <div class=\"answer\"><div><p>{html.escape(rel['notes'])}</p></div></div>\n"
+            f"        <summary><span class=\"rel\"><b>גרסה <bdi>{html.escape(rel['version'])}</bdi></b> "
+            f"<span class=\"rel-date\">{html.escape(rel['date_he'])}</span></span></summary>\n"
+            f"        <div class=\"answer\"><div><p>{html.escape(notes_body(rel['notes'], rel['version']))}</p></div></div>\n"
             f"      </details>"
         )
     return "\n".join(rows).strip()
@@ -276,7 +350,7 @@ def testers_html() -> str:
         '      <p class="eyebrow">אפשר לעזור</p>\n'
         '      <h2>רוצה שהיא תגיע לחנות?</h2>\n'
         '      <p class="lead" style="margin-bottom: 0">\n'
-        '        גוגל דורשת מחשבון מפתח חדש שתים עשרה אנשים יבדקו את האפליקציה ארבעה עשר יום ברצף\n'
+        '        גוגל דורשת מחשבון מפתח חדש ששנים עשר אנשים יבדקו את האפליקציה ארבעה עשר יום ברצף\n'
         '        לפני שמותר לפרסם אותה לכולם. זה לוקח שתי דקות, וזה הדבר היחיד שמפריד בין האפליקציה\n'
         '        לבין החנות.\n'
         '      </p>\n'
@@ -355,8 +429,8 @@ def main() -> None:
         "DATE_ISO": rel["date_iso"],
         "SIZE_MB": rel["size_mb"],
         "APK": apk_name,
-        "NOTES": html.escape(rel["notes"]),
-        "UPDATES": updates_html(rel["version"]),
+        "NEWS": news_html(rel),
+        "UPDATES": updates_html(rel),
         "SHOTS": shots_html(),
         "FAQ_HTML": faq_html(),
         "FAQ_JSONLD": faq_jsonld(),

@@ -61,23 +61,26 @@ def icon() -> None:
 
 # The store screenshots, in the order they appear on the page, with the caption
 # and the alt text a screen reader gets.
+# The captions and alt texts the page uses are in tools/build.py (SHOTS); here only the file of
+# each picture and the name it gets on the site.
 SHOTS = [
-    ("1.png", "morning", "הבוקר", "מסך הבוקר: השעה, השבוע האחרון, הזמן שנותר עד סוף זמן תפילה וכפתור «הנחתי»"),
-    ("2.png", "done", "אחרי הדיווח", "אותו מסך אחרי הדיווח: «הונח היום · 3 ימים ברצף», והשמש על מסלול היום"),
-    ("3.png", "order", "סדר ההנחה", "סדר הנחת תפילין: בחירת נוסח אשכנז, ספרד או חב״ד, ולשם ייחוד והברכות בניקוד מלא"),
-    ("4.png", "parsha", "פרשת השבוע", "פרשת השבוע «ויצא», עם הסבר קצר בעברית של ימינו לכל עלייה"),
-    ("5.png", "calendar", "לוח השנה", "לוח שנה לנובמבר 2026 עם התאריך העברי בכל יום, הימים שהונח מסומנים בירוק"),
-    ("6.png", "psalms", "תהילים", "תהילים: כל 150 הפרקים ברשימה, עם חיפוש לפי מספר פרק"),
-    ("7.png", "psalm", "פרק מנוקד", "תהילים פרק יג בניקוד מלא, פסוק בכל שורה"),
-    ("8.png", "history", "ההיסטוריה שלי", "ההיסטוריה: 5 ימים שהונח, יום אחד שפוספס, 3 ימים ברצף, ורשימת 30 הימים האחרונים"),
+    ("1.png", "morning"),
+    ("2.png", "done"),
+    ("3.png", "order"),
+    ("4.png", "parsha"),
+    ("5.png", "calendar"),
+    ("6.png", "psalms"),
+    ("7.png", "psalm"),
+    ("8.png", "history"),
+    ("9.png", "refuah"),
 ]
 
 
 def screenshots() -> None:
     out = PUBLIC / "img"
-    for src_name, slug, _caption, _alt in SHOTS:
+    for src_name, slug in SHOTS:
         img = Image.open(APP / "store/screenshots" / src_name).convert("RGB")
-        # 1350x2400 is four times what the page ever shows. Two widths, so a
+        # 1080x1920 is far more than the page ever shows. Two widths, so a
         # phone does not download a desktop-sized picture.
         for width, suffix in ((540, ""), (1080, "@2x")):
             height = round(img.height * width / img.width)

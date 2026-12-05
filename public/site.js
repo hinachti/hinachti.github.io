@@ -38,10 +38,17 @@
   //
   // In a right-to-left page the strip starts at scrollLeft 0 on the right and
   // counts down into negative numbers as it moves left, so "one card further"
-  // is a signed step and both ends are found by absolute value.
+  // is a signed step and both ends are found by absolute value. "Next" is
+  // therefore the arrow on the left, and it moves the strip leftwards.
+  //
+  // Its own function scope, as the reel has: everything in this file is
+  // `var`, and the wheel-press code at the bottom has a `step` of its own.
+  // With a mouse that one replaced this one, a step of NaN scrolled nowhere,
+  // and the arrows did nothing on a desktop (they worked on a phone, where
+  // the wheel-press code does not run).
   var strip = document.getElementById('shots');
   var gallery = strip && strip.closest('.gallery');
-  if (strip && gallery) {
+  if (strip && gallery) (function () {
     var prev = gallery.querySelector('.nav.prev');
     var next = gallery.querySelector('.nav.next');
     var rtl = getComputedStyle(strip).direction === 'rtl';
@@ -83,14 +90,26 @@
     // Late web fonts and images change the measurements under us.
     window.addEventListener('load', sync);
     sync();
-  }
+  })();
 
+  // The bar follows the reader once the header's button has scrolled away,
+  // and steps aside wherever it would double or cover something: beside the
+  // closing card's own download button (two identical gold buttons, one on
+  // top of the other), and over the contact form, where it sat on «שליחה».
   var hero = document.getElementById('download');
   var bar = document.getElementById('bar');
   if (hero && bar && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      bar.classList.toggle('show', !entries[0].isIntersecting);
-    }).observe(hero);
+    var asides = [hero, document.querySelector('.closing-card .btn'), document.getElementById('contact-form')];
+    var onScreen = [];
+    var barWatch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var at = onScreen.indexOf(entry.target);
+        if (entry.isIntersecting && at < 0) onScreen.push(entry.target);
+        if (!entry.isIntersecting && at >= 0) onScreen.splice(at, 1);
+      });
+      bar.classList.toggle('show', onScreen.length === 0);
+    });
+    for (var a = 0; a < asides.length; a++) if (asides[a]) barWatch.observe(asides[a]);
   }
 
   // --- the one clock -------------------------------------------------------
@@ -263,10 +282,8 @@
         reel.style.setProperty('--in', ramp(p, 0, 0.12).toFixed(3));
         reel.style.setProperty('--reel-fill', clamp(p / SPAN).toFixed(4));
         // The reminder drops in as the section settles and is gone by the
-        // time the button is pressed; the streak line rises out of the phone
-        // once the screen has come back to say the day is marked.
+        // time the button is pressed.
         reel.style.setProperty('--note', Math.min(ramp(p, 0.008, 0.04),1 - ramp(p, pressAt - 0.05, pressAt)).toFixed(3));
-        reel.style.setProperty('--streak', ramp(p, doneAt + (SPAN - doneAt) * 0.6, SPAN + 0.02).toFixed(3));
         for (var s = 0; s < steps.length; s++) {
           var nextAt = s + 1 < steps.length ? marks[s + 1] : 2;
           steps[s].classList.toggle('on', p >= marks[s] && p < nextAt);
@@ -450,9 +467,9 @@
   // The message goes to a small script in the site owner's own Google account,
   // which checks it, files it where only he can read it, and tells him at
   // once. Nothing is loaded for this: it is one request, sent when the reader
-  // presses send, carrying only what they typed.
+  // presses send, carrying only what is in the form.
   //
-  // The app's "כתבו לנו" opens this page with ?from=app&v=<version>&device=<model>,
+  // The app's «כתוב לנו» opens this page with ?from=app&v=<version>&device=<model>,
   // so a report from the app arrives already saying which phone and version.
   // The gate (backend/gate): it limits each sender and passes the message on to the Apps Script, whose address only it knows.
   var CONTACT_ENDPOINT = 'https://hinachti-contact.hinachti-ai.workers.dev/';

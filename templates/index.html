@@ -53,7 +53,7 @@
   "operatingSystem": "Android 8.0+",
   "applicationCategory": "LifestyleApplication",
   "fileSize": "{{SIZE_MB}} MB",
-  "inLanguage": "he",
+  "inLanguage": ["he", "en", "ru", "fr", "es"],
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ILS" },
   "author": { "@type": "Person", "name": "Y.a.M" },
@@ -136,6 +136,7 @@
       <div class="stat"><b data-count="378">378</b><span>הסברים לעליות</span></div>
       <div class="stat"><b data-count="54">54</b><span>ערים בארץ ובעולם</span></div>
       <div class="stat"><b data-count="3">3</b><span>נוסחים לסדר ההנחה</span></div>
+      <div class="stat"><b data-count="5">5</b><span>שפות ממשק</span></div>
       <div class="stat"><b data-count="0">0</b><span>פרסומות</span></div>
     </div>
   </section>
@@ -157,28 +158,27 @@
         </div>
         <div class="reel-phone">
           <img class="reel-poster" src="/reel/000.webp" width="760" height="1604"
-               alt="מסך הבוקר של הנחתי: השעה, הזמנים שנותרו וכפתור «הנחתי»">
+               alt="מסך הבוקר של הנחתי: השעה, הזמן שנותר עד השקיעה וכפתור «הנחתי»">
           <canvas class="reel-canvas" width="760" height="1604" aria-hidden="true"></canvas>
-          <!-- Layers that move with the scroll. Their words are the app's own:
-               the reminder as it arrives at 07:20, and the line the screen
-               shows once the day is marked. -->
+          <!-- A layer that moves with the scroll. Its words are the app's own:
+               the reminder as it arrives at 07:20. Android puts the countdown
+               to sunset in the notification's header, beside the app's name;
+               the title is only the greeting. -->
           <div class="reel-note" aria-hidden="true">
             <img src="/img/icon-192.png" width="40" height="40" alt="">
             <div>
-              <p class="reel-note-app">הנחתי · עכשיו</p>
-              <p class="reel-note-title">בוקר טוב · 10:55:00</p>
+              <p class="reel-note-app">הנחתי · <bdi>10:55:00</bdi></p>
+              <p class="reel-note-title">בוקר טוב</p>
               <p class="reel-note-text">שקיעה 18:15</p>
             </div>
           </div>
-          <p class="reel-streak" aria-hidden="true"><span>✓</span> הונח היום · 5 ימים ברצף</p>
         </div>
       </div>
     </div>
   </section>
 
   <section class="wrap" id="updates">
-    <p class="eyebrow reveal">עדכונים אחרונים · גרסה {{VERSION}} · {{DATE_HE}}</p>
-    <p class="lead reveal">{{NOTES}}</p>
+    {{NEWS}}
     <div class="faq reveal" style="margin-top: 22px">
       {{UPDATES}}
     </div>
@@ -187,18 +187,20 @@
   <section>
     <div class="wrap">
       <h2 class="reveal">איך זה נראה</h2>
-      <p class="lead reveal">שמונה מסכים מתוך האפליקציה. אפשר לגרור הצידה.</p>
+      <p class="lead reveal">תשעה מסכים מתוך האפליקציה. אפשר לגרור הצידה.</p>
     </div>
     <div class="wrap">
       <div class="gallery">
+        <!-- Right to left: the earlier screens are on the right, the later
+             ones on the left, and each arrow points at what it brings in. -->
         <button class="nav prev" type="button" aria-label="המסכים הקודמים" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
         <div class="shots" id="shots" tabindex="0" role="group" aria-label="צילומי מסך מהאפליקציה">
           {{SHOTS}}
         </div>
         <button class="nav next" type="button" aria-label="המסכים הבאים" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
       </div>
     </div>
@@ -212,55 +214,73 @@
       <div class="card reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-2 9-2 9h16s-2-2-2-9"/><path d="M10.5 21a2 2 0 0 0 3 0"/></svg>
         <h3>תזכורת, ודיווח בלחיצה</h3>
-        <p>בשעה שתבחר מגיעה התראה. פותחים, מניחים, ולוחצים «הנחתי». אין בדיקה ואין מי שבודק, רק תזכורת שביקשת לקבל.</p>
+        <p>בשעה שתבחר מגיעה התראה שסופרת לאחור עד סוף זמן ההנחה. לוחצים «הנחתי», בהתראה עצמה או באפליקציה, והיום נרשם מיד. לחצת בטעות? יש «ביטול» לרבע שעה. ואם הבוקר ברח, יש תזכורת צהריים, ותזכורת אחרונה שעה לפני שהזמן נגמר. אין בדיקה ואין מי שבודק, רק תזכורת שביקשת לקבל.</p>
       </div>
 
       <div class="card reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
         <h3>זמני היום, לפי המקום שלך</h3>
-        <p>תחילת הזמן, השקיעה והדלקת הנרות, מחושבים על המכשיר לפי העיר שבחרת או לפי מיקום שהיא מזהה לבד. פס בראש המסך מראה כמה זמן נשאר.</p>
+        <p>תחילת זמן תפילין, הנץ החמה, השקיעה, צאת הכוכבים והדלקת הנרות, מחושבים על המכשיר לפי העיר שבחרת או לפי מיקום שהיא מזהה לבד. פס על מסך הבוקר מראה כמה זמן נשאר, ו«זמני היום» שבתפריט מראה את כל הזמנים יחד.</p>
       </div>
 
       <div class="card reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
         <h3>יודעת מתי לא מניחים</h3>
-        <p>שבתות, ימים טובים ותשעה באב. בחול המועד היא שואלת אותך פעם אחת, כי המנהג שונה מקהילה לקהילה, ומכבדת את התשובה. <a href="/zman-hanachat-tefillin/">זמן הנחת תפילין ←</a></p>
+        <p>שבתות, ימים טובים ותשעה באב. בחול המועד היא שואלת אותך פעם אחת, כי המנהג שונה מקהילה לקהילה, ומכבדת את התשובה. <a href="/zman-hanachat-tefillin/">זמן הנחת תפילין&nbsp;←</a></p>
       </div>
 
       <div class="card reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V21h15"/></svg>
         <h3>סדר ההנחה, בשלושה נוסחים</h3>
-        <p>לשם ייחוד, הברכות, וארשתיך ושמע ישראל, בניקוד מלא ובאותיות גדולות. אשכנז, ספרד ועדות המזרח, וחב״ד. <a href="/seder-hanachat-tefillin/">סדר הנחת תפילין המלא ←</a></p>
+        <p>לשם ייחוד, הברכות, וארשתיך ושמע ישראל, בניקוד מלא ובגודל אותיות שתבחר. אשכנז, ספרד ועדות המזרח, וחב״ד. <a href="/seder-hanachat-tefillin/">סדר הנחת תפילין המלא&nbsp;←</a></p>
       </div>
 
       <div class="card reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-2-5-2.5-8-2v13c3-.5 6 0 8 2 2-2 5-2.5 8-2V5c-3-.5-6 0-8 2z"/><path d="M12 7v13"/></svg>
         <h3>פרשת השבוע, עם הסבר</h3>
-        <p>הטקסט המלא, ולצד כל עלייה הסבר קצר בעברית של ימינו: מה בעצם קורה שם. שבעה הסברים לכל פרשה, 378 בסך הכל.</p>
+        <p>הטקסט המלא, ולצד כל עלייה הסבר קצר בעברית של ימינו: מה בעצם קורה שם. שבעה הסברים לכל פרשה, 378 בסך הכל. מתחת לשם הפרשה: זמני הדלקת הנרות וצאת השבת. ואחרי «הנחתי», הפרשה והתהילים מחכים במסך הראשי של האפליקציה.</p>
       </div>
 
       <div class="card reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
         <h3>תהילים</h3>
-        <p>כל 150 הפרקים, מנוקדים. לפי סדר היום, לפי עניין, או פשוט לפי מספר הפרק.</p>
+        <p>כל 150 הפרקים, מנוקדים: לפי ימי השבוע, לפי ימי החודש, לפי עניין, או פשוט לפי מספר הפרק. החלוקה של היום מחכה למעלה, האפליקציה זוכרת איפה עצרת, ואפשר לבחור את גודל האותיות. ב«לפי עניין» יש «לרפואה»: קריאה מודרכת לרפואת חולה, והשם שכתבת נשאר בטלפון בלבד.</p>
       </div>
 
       <div class="card reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 4-6 5 4"/><path d="M3 21h18"/></svg>
         <h3>לוח שנה והיסטוריה</h3>
-        <p>חודש לועזי ועברי יחד, עם החגים, עם הימים שהנחת ושלא. בלי ספירה מאשימה, רק מה שהיה. אפשר גם לתקן יום אחורה.</p>
+        <p>חודש לועזי ועברי יחד, עם החגים, ועם הימים שהנחת ושלא. הקשה על יום מראה מה היה בו, ואפשר לתקן יום שעבר. ב«ההיסטוריה שלי»: הרצף, 30 הימים האחרונים, ואפשרות לשתף את הרצף.</p>
       </div>
 
       <div class="card reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M10 6h4"/><path d="M8 12h8M8 16h5"/></svg>
         <h3>וידג׳ט, ונעילה אם תרצה</h3>
-        <p>וידג׳ט למסך הבית עם הזמן שנותר. ואם תבחר בכך, האפליקציה יכולה להיות מסך הבית שלך ולהיפתח רק אחרי שדיווחת. כבוי כברירת מחדל, והפיך בכל רגע.</p>
+        <p>חמישה וידג׳טים למסך הבית: הזמן שנותר, הרצף, השבוע האחרון, זמני היום וכפתור «הנחתי». ואם תבחר בכך, האפליקציה יכולה להיות מסך הבית שלך ולהיפתח רק אחרי שדיווחת, או לחסום רק אפליקציות שבחרת עד הדיווח. הנעילה והחסימה כבויות כברירת מחדל, והפיכות בכל רגע.</p>
       </div>
 
       <div class="card reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
         <h3>ההיסטוריה שלך נשמרת</h3>
         <p>גיבוי לחשבון Google של הטלפון, תיקיית גיבוי שנכתבת אחרי כל שינוי, וייצוא לקובץ שאתה שומר בעצמך. גם התקנה מחדש לא מוחקת את הרצף.</p>
+      </div>
+
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <h3>קריאת שמע שעל המיטה</h3>
+        <p>בניקוד, בארבעה נוסחים: אשכנז, ספרד, עדות המזרח וחב״ד. ואם תרצה, תזכורת ערב שפותחת את הנוסח, בכל ערב חוץ מליל שבת וליל חג.</p>
+      </div>
+
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+        <h3>בעברית, ובעוד ארבע שפות</h3>
+        <p>התפריטים, הכפתורים וההגדרות בעברית, באנגלית, ברוסית, בצרפתית או בספרדית. התפילות, התהילים, הפרשה וההסברים לעליות נשארים בעברית בכל שפה.</p>
+      </div>
+
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <h3>נוחה לקריאה</h3>
+        <p>גודל טקסט בחמש דרגות, ערכת צבעים לעיוורון צבעים, ניגודיות גבוהה והפחתת תנועה. כל סטטוס מסומן גם בסמל, לא רק בצבע.</p>
       </div>
 
     </div>
@@ -278,9 +298,11 @@
         <li>שיתוף עם צד שלישי</li>
       </ul>
       <p class="after">
-        ההיסטוריה וההגדרות נשמרות על המכשיר שלך בלבד. הגרסה שתגיע לחנות נבנית בלי הרשאת גישה לאינטרנט,
-        כך שגם אם תרצה, אין לה דרך לשלוח משהו החוצה. הגרסה שמורידים כאן ניגשת לרשת רק כדי לבדוק אם יצאה
-        גרסה חדשה ולהוריד אותה, ואפשר לכבות גם את זה.
+        ההיסטוריה וההגדרות נשמרות על המכשיר שלך. מחוץ לו הן נמצאות רק בעותקים שלך: הגיבוי של אנדרואיד,
+        אם הוא פעיל בטלפון, העברה של אנדרואיד לטלפון חדש, ותיקייה או קובץ שבחרת בעצמך. שם שכתבת ב«לרפואה» נשאר בטלפון בלבד, וגם לא נכנס
+        לגיבוי. הגרסה שתגיע לחנות נבנית בלי הרשאת גישה לאינטרנט, כך שגם אם תרצה, אין לה דרך לשלוח משהו
+        החוצה. הגרסה שמורידים כאן ניגשת לרשת רק כדי לבדוק אם יצאה גרסה חדשה ולהוריד אותה. הבקשה מזדהה
+        רק בשם האפליקציה, בלי דגם הטלפון, ואפשר לכבות גם את הבדיקה.
       </p>
       <p class="after">
         הזמנים מחושבים במכשיר לפי המקום שבחרת. האפליקציה אינה תחליף לפסיקה הלכתית.
@@ -294,7 +316,7 @@
     <div class="steps">
       <div class="step reveal"><p><b>מורידים את הקובץ.</b> לוחצים על כפתור ההורדה. הדפדפן ישאל אם להמשיך, כי זה קובץ התקנה.</p></div>
       <div class="step reveal"><p><b>פותחים אותו.</b> אנדרואיד יבקש פעם אחת אישור להתקין מהדפדפן. מאשרים, וחוזרים.</p></div>
-      <div class="step reveal"><p><b>זהו.</b> בפעם הראשונה בוחרים עיר ושעת תזכורת. מכאן העדכונים מגיעים מתוך האפליקציה: הגדרות ← עדכונים.</p></div>
+      <div class="step reveal"><p><b>זהו.</b> במסך הראשון מאשרים התראות (מאנדרואיד 13; לפני כן הן כבר פעילות). העיר מוצעת לפי אזור הזמן של הטלפון ותזכורת הבוקר מכוונת ל־07:00, ואת שתיהן משנים בהגדרות. מכאן העדכונים מגיעים מתוך האפליקציה: הגדרות ← עדכונים.</p></div>
     </div>
   </section>
 
@@ -308,8 +330,8 @@
   </section>
 
   <!-- Write to us. The page loads nothing extra for this: the message goes out
-       only when the reader presses send, and only what they typed. The app's
-       "כתבו לנו" opens this same form, so everything lands in one place. -->
+       only when the reader presses send, and only what is in the form. The app's
+       «כתוב לנו» opens this same form, so everything lands in one place. -->
   <section class="wrap" id="contact">
     <p class="eyebrow reveal">צרו קשר</p>
     <h2 class="reveal">כתבו לנו</h2>
