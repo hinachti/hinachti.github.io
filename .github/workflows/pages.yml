@@ -19,7 +19,8 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  # The newest push is the whole site, so it never waits behind a stuck one.
+  cancel-in-progress: true
 
 jobs:
   deploy:
