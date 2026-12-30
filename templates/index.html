@@ -116,9 +116,9 @@
   <div class="scene">
     <svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d=""/></svg>
     <div class="phone" id="try">
-      <img src="/img/morning.webp" srcset="/img/morning.webp 540w, /img/morning@2x.webp 1080w" sizes="290px" width="540" height="960"
-           alt="מסך הבוקר של הנחתי: השעה, שבעת הימים האחרונים, הזמן עד השקיעה וכפתור «הנחתי»">
-      <img class="after" src="/img/done.webp" srcset="/img/done.webp 540w, /img/done@2x.webp 1080w" sizes="290px" width="540" height="960"
+      <img src="/scene/morning-empty.webp" width="540" height="960"
+           alt="מסך הבוקר של הנחתי: השעה, שבעת הימים האחרונים ככדורי צמר על חוט, הגבעות, והכפתור «הנחתי» כגבעה זהובה">
+      <img class="after" src="/scene/done-empty.webp" width="540" height="960"
            alt="" aria-hidden="true">
       <button class="press" type="button" aria-label="הנחתי, לנסות כאן"></button>
       <button class="undo" type="button" aria-label="ביטול" hidden></button>
@@ -145,31 +145,27 @@
 
 <main id="main">
 
-  <!-- The app itself, moving. The frames are a real recording; the scroll is
-       the play head. -->
+  <!-- How it works, played on a real table. The phone holds the app's own
+       pictures; the sun steps out of its screen, presses «הנחתי» and goes back
+       in. sun.js plays it by the scroll; without it the phone simply stands. -->
   <section class="reel" id="reel" aria-labelledby="reel-title">
     <div class="reel-sticky">
-      <div class="wrap reel-inner">
-        <div class="reel-copy">
-          <p class="eyebrow">בוקר אחד</p>
-          <h2 id="reel-title">ככה זה עובד</h2>
-          <ol class="reel-steps">
-            <li data-at="0"><b>התזכורת מגיעה.</b> המסך מראה את הזמנים ואת מה שנשאר מהזמן.</li>
-            <li data-at="0.16"><b>לוחצים «הנחתי».</b> היום נרשם מיד. לחצת בטעות? יש «ביטול» לרבע שעה.</li>
-            <li data-at="0.5"><b>וזהו.</b> היום מסומן, הרצף ממשיך, ומתחת מחכים תהילים ופרשת השבוע.</li>
-          </ol>
-          <p class="reel-hint">גלול כדי לראות</p>
-        </div>
-        <div class="reel-phone">
-          <img class="reel-poster" src="/reel/000.webp" width="760" height="1604"
-               alt="מסך הבוקר של הנחתי: השעה, הזמן שנותר עד השקיעה וכפתור «הנחתי»">
-          <canvas class="reel-canvas" width="760" height="1604" aria-hidden="true"></canvas>
-          <!-- A layer that moves with the scroll. Its words are the app's own:
-               the reminder as it arrives at 07:20. Android puts the countdown
-               to sunset in the notification's header, beside the app's name;
-               the title is only the greeting. -->
+      <div class="room" role="img" aria-label="טלפון עומד על שולחן עץ ליד כוס קפה. השמש של הנחתי יוצאת מהמסך, לוחצת «הנחתי» וחוזרת פנימה.">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/scene/table-tall.webp" width="1080" height="1920">
+          <img class="table" src="/scene/table-1600.webp" srcset="/scene/table-1600.webp 1600w, /scene/table-2560.webp 2560w" sizes="max(100vw, 178vh)" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        </picture>
+        <div class="lamp"></div>
+        <div class="slab">
+          <div class="glass">
+            <img class="on" data-shot="morning" src="/scene/morning.webp" width="720" height="1280" alt="" loading="lazy" decoding="async">
+            <img data-shot="morning-empty" data-src="/scene/morning-empty.webp" width="720" height="1280" alt="">
+            <img data-shot="done-empty" data-src="/scene/done-empty.webp" width="720" height="1280" alt="">
+            <img data-shot="done" data-src="/scene/done.webp" width="720" height="1280" alt="">
+          </div>
+          <!-- The words are the app's own: the reminder as it arrives at 07:20. -->
           <div class="reel-note" aria-hidden="true">
-            <img src="/img/icon-192.png" width="40" height="40" alt="">
+            <img src="/img/icon-192.png" width="40" height="40" alt="" loading="lazy">
             <div>
               <p class="reel-note-app">הנחתי · <bdi>10:55:00</bdi></p>
               <p class="reel-note-title">בוקר טוב</p>
@@ -177,6 +173,21 @@
             </div>
           </div>
         </div>
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/scene/stand-tall.webp" width="320" height="70">
+          <img class="stand" src="/scene/stand.webp" width="420" height="113" alt="" loading="lazy">
+        </picture>
+        <div class="shade"></div>
+        <canvas class="air"></canvas>
+      </div>
+      <div class="reel-copy">
+        <h2 id="reel-title">ככה זה עובד</h2>
+        <ol class="reel-steps">
+          <li><b>התזכורת מגיעה.</b> המסך מראה את הזמנים ואת מה שנשאר מהזמן.</li>
+          <li><b>לוחצים «הנחתי».</b> היום נרשם מיד. לחצת בטעות? יש «ביטול» לרבע שעה.</li>
+          <li><b>וזהו.</b> היום מסומן, הרצף ממשיך, ומתחת מחכים תהילים ופרשת השבוע.</li>
+        </ol>
+        <p class="reel-beads" aria-hidden="true"><i></i><i></i><i></i></p>
       </div>
     </div>
   </section>
@@ -203,7 +214,7 @@
         <div class="say"><p class="when">בבוקר</p>
           <h3>תזכורת, ודיווח בלחיצה</h3>
           <p>בשעה שתבחר מגיעה התראה שסופרת לאחור עד סוף זמן ההנחה. לוחצים «הנחתי», בהתראה עצמה או באפליקציה, והיום נרשם מיד. לחצת בטעות? יש «ביטול» לרבע שעה. אין בדיקה ואין מי שבודק, רק תזכורת שביקשת לקבל.</p></div>
-        <div class="pic"><img class="crop" src="/img/done.webp" srcset="/img/done.webp 540w, /img/done@2x.webp 1080w" sizes="280px" width="540" height="960" loading="lazy" decoding="async" alt="אותו מסך אחרי לחיצה אחת: «הונח היום · 5 ימים ברצף» עם «ביטול», השמש על מסלול היום, ומתחת תהילים ופרשת השבוע"></div>
+        <div class="pic"><img class="crop" src="/scene/done-empty.webp" width="540" height="960" loading="lazy" decoding="async" alt="אותו מסך אחרי לחיצה אחת: «הונח היום · 5 ימים ברצף» עם «ביטול», ומתחת תהילים ופרשת השבוע"></div>
       </li>
       <li class="stop has-pic" data-pose="awake">
         <div class="say"><p class="when">בזמן ההנחה</p>
@@ -411,7 +422,7 @@
        ends with the same button it opened with rather than a footer link. -->
   <section class="closing">
     <div class="closing-card">
-      <img src="/sun/asleep.webp" width="640" height="640" alt="השמש של הנחתי ישנה על הגבעה" class="closing-sun" loading="lazy">
+      <div class="closing-bed closing-sun"><img src="/sun/asleep.webp" width="640" height="640" alt="השמש של הנחתי ישנה על הגבעה" loading="lazy"></div>
       <div class="closing-words">
         <h2>מתחילים מחר בבוקר</h2>
         <p>תזכורת אחת, לחיצה אחת, ושום דבר מעבר לזה.</p>
@@ -464,6 +475,7 @@
 </dialog>
 
 <script src="/home.js?v={{STAMP}}" defer></script>
+<script src="/sun.js?v={{STAMP}}" defer></script>
 <script src="/site.js?v={{STAMP}}" defer></script>
 </body>
 </html>

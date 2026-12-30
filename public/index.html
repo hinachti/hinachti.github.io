@@ -27,8 +27,8 @@
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" href="/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=202612301558">
-<link rel="stylesheet" href="/home.css?v=202612301558">
+<link rel="stylesheet" href="/site.css?v=202612301801">
+<link rel="stylesheet" href="/home.css?v=202612301801">
 <script>document.documentElement.className += ' js';</script>
 
 <script type="application/ld+json">
@@ -49,12 +49,12 @@
   "alternateName": "Hinachti",
   "description": "תזכורת יומית להנחת תפילין, עם זמני היום, סדר ההנחה, פרשת השבוע ותהילים. עובדת בלי אינטרנט.",
   "url": "https://hinachti.github.io/",
-  "downloadUrl": "https://hinachti.github.io/hinachti-2.0.2.apk",
-  "softwareVersion": "2.0.2",
-  "datePublished": "2026-12-02",
+  "downloadUrl": "https://hinachti.github.io/hinachti-2.1.0.apk",
+  "softwareVersion": "2.1.0",
+  "datePublished": "2026-12-30",
   "operatingSystem": "Android 8.0+",
   "applicationCategory": "LifestyleApplication",
-  "fileSize": "2.2 MB",
+  "fileSize": "2.9 MB",
   "inLanguage": ["he", "en", "ru", "fr", "es"],
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ILS" },
@@ -197,7 +197,7 @@
     <h1>הנחתי<span class="h1-sub">אפליקציה להנחת תפילין</span></h1>
     <p class="tagline">תזכורת אחת בבוקר, ודיווח בלחיצה. שלא יעבור עוד יום בלי שהנחת תפילין.</p>
     <div class="cta-row">
-      <a class="btn" href="/hinachti-2.0.2.apk" id="download">הורדה לאנדרואיד <small><bdi dir="ltr">2.2 MB</bdi></small></a>
+      <a class="btn" href="/hinachti-2.1.0.apk" id="download">הורדה לאנדרואיד <small><bdi dir="ltr">2.9 MB</bdi></small></a>
       <!-- Without script this is simply a link to the file; with it, the film
            opens over the page and nothing is fetched until it is asked for. -->
       <a class="watch" href="/video/promo-16x9-1080.mp4" data-film>
@@ -210,9 +210,9 @@
   <div class="scene">
     <svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d=""/></svg>
     <div class="phone" id="try">
-      <img src="/img/morning.webp" srcset="/img/morning.webp 540w, /img/morning@2x.webp 1080w" sizes="290px" width="540" height="960"
-           alt="מסך הבוקר של הנחתי: השעה, שבעת הימים האחרונים, הזמן עד השקיעה וכפתור «הנחתי»">
-      <img class="after" src="/img/done.webp" srcset="/img/done.webp 540w, /img/done@2x.webp 1080w" sizes="290px" width="540" height="960"
+      <img src="/scene/morning-empty.webp" width="540" height="960"
+           alt="מסך הבוקר של הנחתי: השעה, שבעת הימים האחרונים ככדורי צמר על חוט, הגבעות, והכפתור «הנחתי» כגבעה זהובה">
+      <img class="after" src="/scene/done-empty.webp" width="540" height="960"
            alt="" aria-hidden="true">
       <button class="press" type="button" aria-label="הנחתי, לנסות כאן"></button>
       <button class="undo" type="button" aria-label="ביטול" hidden></button>
@@ -239,31 +239,27 @@
 
 <main id="main">
 
-  <!-- The app itself, moving. The frames are a real recording; the scroll is
-       the play head. -->
+  <!-- How it works, played on a real table. The phone holds the app's own
+       pictures; the sun steps out of its screen, presses «הנחתי» and goes back
+       in. sun.js plays it by the scroll; without it the phone simply stands. -->
   <section class="reel" id="reel" aria-labelledby="reel-title">
     <div class="reel-sticky">
-      <div class="wrap reel-inner">
-        <div class="reel-copy">
-          <p class="eyebrow">בוקר אחד</p>
-          <h2 id="reel-title">ככה זה עובד</h2>
-          <ol class="reel-steps">
-            <li data-at="0"><b>התזכורת מגיעה.</b> המסך מראה את הזמנים ואת מה שנשאר מהזמן.</li>
-            <li data-at="0.16"><b>לוחצים «הנחתי».</b> היום נרשם מיד. לחצת בטעות? יש «ביטול» לרבע שעה.</li>
-            <li data-at="0.5"><b>וזהו.</b> היום מסומן, הרצף ממשיך, ומתחת מחכים תהילים ופרשת השבוע.</li>
-          </ol>
-          <p class="reel-hint">גלול כדי לראות</p>
-        </div>
-        <div class="reel-phone">
-          <img class="reel-poster" src="/reel/000.webp" width="760" height="1604"
-               alt="מסך הבוקר של הנחתי: השעה, הזמן שנותר עד השקיעה וכפתור «הנחתי»">
-          <canvas class="reel-canvas" width="760" height="1604" aria-hidden="true"></canvas>
-          <!-- A layer that moves with the scroll. Its words are the app's own:
-               the reminder as it arrives at 07:20. Android puts the countdown
-               to sunset in the notification's header, beside the app's name;
-               the title is only the greeting. -->
+      <div class="room" role="img" aria-label="טלפון עומד על שולחן עץ ליד כוס קפה. השמש של הנחתי יוצאת מהמסך, לוחצת «הנחתי» וחוזרת פנימה.">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/scene/table-tall.webp" width="1080" height="1920">
+          <img class="table" src="/scene/table-1600.webp" srcset="/scene/table-1600.webp 1600w, /scene/table-2560.webp 2560w" sizes="max(100vw, 178vh)" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        </picture>
+        <div class="lamp"></div>
+        <div class="slab">
+          <div class="glass">
+            <img class="on" data-shot="morning" src="/scene/morning.webp" width="720" height="1280" alt="" loading="lazy" decoding="async">
+            <img data-shot="morning-empty" data-src="/scene/morning-empty.webp" width="720" height="1280" alt="">
+            <img data-shot="done-empty" data-src="/scene/done-empty.webp" width="720" height="1280" alt="">
+            <img data-shot="done" data-src="/scene/done.webp" width="720" height="1280" alt="">
+          </div>
+          <!-- The words are the app's own: the reminder as it arrives at 07:20. -->
           <div class="reel-note" aria-hidden="true">
-            <img src="/img/icon-192.png" width="40" height="40" alt="">
+            <img src="/img/icon-192.png" width="40" height="40" alt="" loading="lazy">
             <div>
               <p class="reel-note-app">הנחתי · <bdi>10:55:00</bdi></p>
               <p class="reel-note-title">בוקר טוב</p>
@@ -271,6 +267,21 @@
             </div>
           </div>
         </div>
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/scene/stand-tall.webp" width="320" height="70">
+          <img class="stand" src="/scene/stand.webp" width="420" height="113" alt="" loading="lazy">
+        </picture>
+        <div class="shade"></div>
+        <canvas class="air"></canvas>
+      </div>
+      <div class="reel-copy">
+        <h2 id="reel-title">ככה זה עובד</h2>
+        <ol class="reel-steps">
+          <li><b>התזכורת מגיעה.</b> המסך מראה את הזמנים ואת מה שנשאר מהזמן.</li>
+          <li><b>לוחצים «הנחתי».</b> היום נרשם מיד. לחצת בטעות? יש «ביטול» לרבע שעה.</li>
+          <li><b>וזהו.</b> היום מסומן, הרצף ממשיך, ומתחת מחכים תהילים ופרשת השבוע.</li>
+        </ol>
+        <p class="reel-beads" aria-hidden="true"><i></i><i></i><i></i></p>
       </div>
     </div>
   </section>
@@ -297,7 +308,7 @@
         <div class="say"><p class="when">בבוקר</p>
           <h3>תזכורת, ודיווח בלחיצה</h3>
           <p>בשעה שתבחר מגיעה התראה שסופרת לאחור עד סוף זמן ההנחה. לוחצים «הנחתי», בהתראה עצמה או באפליקציה, והיום נרשם מיד. לחצת בטעות? יש «ביטול» לרבע שעה. אין בדיקה ואין מי שבודק, רק תזכורת שביקשת לקבל.</p></div>
-        <div class="pic"><img class="crop" src="/img/done.webp" srcset="/img/done.webp 540w, /img/done@2x.webp 1080w" sizes="280px" width="540" height="960" loading="lazy" decoding="async" alt="אותו מסך אחרי לחיצה אחת: «הונח היום · 5 ימים ברצף» עם «ביטול», השמש על מסלול היום, ומתחת תהילים ופרשת השבוע"></div>
+        <div class="pic"><img class="crop" src="/scene/done-empty.webp" width="540" height="960" loading="lazy" decoding="async" alt="אותו מסך אחרי לחיצה אחת: «הונח היום · 5 ימים ברצף» עם «ביטול», ומתחת תהילים ופרשת השבוע"></div>
       </li>
       <li class="stop has-pic" data-pose="awake">
         <div class="say"><p class="when">בזמן ההנחה</p>
@@ -418,13 +429,17 @@
   </section>
 
   <section class="wrap" id="updates">
-    <p class="eyebrow reveal">חדש בגרסה 2.0</p>
+    <p class="eyebrow reveal">חדש בגרסה 2.1</p>
     <div class="news reveal">
-      <div class="news-item"><b>לחיצה אחת</b><p>לוחצים «הנחתי» והיום נרשם מיד, ויש «ביטול» לרבע שעה. כשהאפליקציה היא מסך הבית שלך, וגם בכפתור שבווידג׳ט, היא עדיין שואלת קודם.</p></div>
-      <div class="news-item"><b>אחרי ההנחה</b><p>במסך הראשי מחכים תהילים של היום ופרשת השבוע.</p></div>
-      <div class="news-item"><b>לרפואה</b><p>בתהילים, תחת «לפי עניין»: קריאה מודרכת לרפואת חולה, עם שמו בתוך התפילה. השם נשאר בטלפון בלבד.</p></div>
+      <div class="news-item"><b>שמש עם פנים</b><p>השמש במסך הראשי היא דמות קטנה מצמר. היא עולה מאחורי הגבעות ושוקעת מאחוריהן לפי הזריחה והשקיעה האמיתיות במקום שלך, ובלילה היא ישנה.</p></div>
+      <div class="news-item"><b>הכפתור שלך</b><p>«הנחתי» הוא עכשיו גבעה זהובה, או המילה עצמה מצמר. בוחרים בהגדרות ← עיצוב, ורואים שם את שניהם.</p></div>
+      <div class="news-item"><b>השבוע על חוט</b><p>שבעת הימים האחרונים הם כדורי צמר על חוט אחד: זהב כשהונח, כהה כשלא, חרוז עץ לשבת ולחג.</p></div>
     </div>
     <div class="faq reveal">
+      <details>
+        <summary><span class="rel"><b>גרסה <bdi>2.1.0</bdi></b> <span class="rel-date">30 בדצמבר 2026</span></span></summary>
+        <div class="answer"><div><p>עיצוב חדש: השמש היא עכשיו דמות קטנה מצמר, שעולה מאחורי הגבעות ושוקעת מאחוריהן לפי השעה האמיתית, והשבוע תלוי ככדורי צמר על חוט. את הכפתור «הנחתי» אפשר לבחור בהגדרות ← עיצוב: גבעה זהובה, או המילה עצמה מצמר.</p></div></div>
+      </details>
       <details>
         <summary><span class="rel"><b>גרסה <bdi>2.0.2</bdi></b> <span class="rel-date">2 בדצמבר 2026</span></span></summary>
         <div class="answer"><div><p>בתפריט, «סיור באפליקציה», «כתוב לנו», «ספר על זה לחבר» ו«אודות» עברו למטה, בקטן, והתפריט נפתח ישר על מה שמשתמשים בו כל יום. בדיקת העדכונים מזדהה עכשיו רק בשם האפליקציה, בלי פרטי הטלפון.</p></div></div>
@@ -440,10 +455,6 @@
       <details>
         <summary><span class="rel"><b>גרסה <bdi>1.8.7</bdi></b> <span class="rel-date">24 באוקטובר 2026</span></span></summary>
         <div class="answer"><div><p>תיקונים קטנים: «ביטול» אחרי «הנחתי» מההתראה מחזיר גם את התזכורת לשעה שבחרת לדחות אליה, ומסך החסימה מציג רק אפליקציות שבחרת בעצמך.</p></div></div>
-      </details>
-      <details>
-        <summary><span class="rel"><b>גרסה <bdi>1.8.6</bdi></b> <span class="rel-date">17 באוקטובר 2026</span></span></summary>
-        <div class="answer"><div><p>«הנחתי» ישר מההתראה בלחיצה אחת, עם אפשרות לבטל. בתזכורת יש עכשיו גם «בעוד 30 דק׳». תזכורת חדשה להדלקת נרות בערב שבת וחג (מפעילים בהגדרות ← תזכורות). תהילים לפי החודש העברי, עם «המשך מהמקום שעצרת». ודף ווידג&#x27;טים בהגדרות שמוסיף אותם למסך הבית בלחיצה.</p></div></div>
       </details>
     </div>
   </section>
@@ -545,7 +556,7 @@
           </label>
           <label class="field">
             <span>גרסת האפליקציה <em>(הגרסה האחרונה, אפשר לשנות)</em></span>
-            <input name="appVersion" maxlength="20" value="2.0.2" dir="ltr">
+            <input name="appVersion" maxlength="20" value="2.1.0" dir="ltr">
           </label>
         </div>
 
@@ -595,11 +606,11 @@
        ends with the same button it opened with rather than a footer link. -->
   <section class="closing">
     <div class="closing-card">
-      <img src="/sun/asleep.webp" width="640" height="640" alt="השמש של הנחתי ישנה על הגבעה" class="closing-sun" loading="lazy">
+      <div class="closing-bed closing-sun"><img src="/sun/asleep.webp" width="640" height="640" alt="השמש של הנחתי ישנה על הגבעה" loading="lazy"></div>
       <div class="closing-words">
         <h2>מתחילים מחר בבוקר</h2>
         <p>תזכורת אחת, לחיצה אחת, ושום דבר מעבר לזה.</p>
-        <a class="btn" href="/hinachti-2.0.2.apk">הורדה לאנדרואיד <small><bdi dir="ltr">2.2 MB</bdi></small></a>
+        <a class="btn" href="/hinachti-2.1.0.apk">הורדה לאנדרואיד <small><bdi dir="ltr">2.9 MB</bdi></small></a>
         <p class="closing-note">לאנדרואיד 8 ומעלה · חינם · בלי פרסומות</p>
       </div>
     </div>
@@ -619,7 +630,7 @@
       <a href="https://yamprojects.github.io/" rel="noopener">YAM PROJECTS</a>
     </nav>
     <p class="colophon colophon-meta">
-      <b>הנחתי 2.0.2</b>
+      <b>הנחתי 2.1.0</b>
       <span>·</span>
       נוצר על ידי ים טליאס
       <span>·</span>
@@ -629,7 +640,7 @@
 </footer>
 
 <div class="bar" id="bar">
-  <a class="btn" href="/hinachti-2.0.2.apk">הורדה לאנדרואיד <small><bdi dir="ltr">2.2 MB</bdi></small></a>
+  <a class="btn" href="/hinachti-2.1.0.apk">הורדה לאנדרואיד <small><bdi dir="ltr">2.9 MB</bdi></small></a>
 </div>
 
 <dialog class="film" id="film" aria-label="הסרטון של הנחתי">
@@ -647,7 +658,8 @@
          data-tall="/video/promo-9x16-{q}.mp4" data-tall-poster="/video/promo-9x16.jpg"></video>
 </dialog>
 
-<script src="/home.js?v=202612301558" defer></script>
-<script src="/site.js?v=202612301558" defer></script>
+<script src="/home.js?v=202612301801" defer></script>
+<script src="/sun.js?v=202612301801" defer></script>
+<script src="/site.js?v=202612301801" defer></script>
 </body>
 </html>
