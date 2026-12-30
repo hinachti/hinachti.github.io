@@ -1,0 +1,207 @@
+/* The home page only; site.css still dresses everything both share.
+   The brand stays: warm near-black, dawn gold, Frank Ruhl Libre. */
+.home { --night: #0b0a0c; }
+.home h2 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.1; font-weight: 700; margin: 0 0 14px; text-wrap: balance; }
+.home h2::after { display: none; }
+.home .lead { font-size: 1.08rem; max-width: 60ch; }
+.home .sky { opacity: 0; }
+
+/* The app's own button: flat gold, no shine. */
+.home .btn { background: var(--dawn); box-shadow: none; border-radius: 20px; padding: 18px 34px; transition: background .2s, transform .2s; }
+.home .btn::before { display: none; }
+.home .btn:hover { background: #f0bd62; transform: none; box-shadow: none; }
+.home .btn:active { transform: scale(.98); }
+
+/* ------------------------------------------------ the sky of this minute */
+.hero {
+  --x: .62; --y: .8; --glow: 232 169 62;
+  --floor: 17%;
+  --one: clamp(104px, 12vw, 176px);
+  isolation: isolate; text-align: start; padding: 0; min-height: max(100svh, 640px);
+  display: grid; grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 6fr);
+  background:
+    radial-gradient(70% 46% at 29% calc(100% - var(--floor)), rgb(var(--glow) / .27), transparent 72%),
+    linear-gradient(180deg, transparent 20%, rgb(var(--glow) / .13) calc(100% - var(--floor)));
+}
+.hero::before { display: none; }
+.hero[data-phase=night] {
+  background:
+    radial-gradient(70% 46% at 29% calc(100% - var(--floor)), rgb(var(--glow) / .34), transparent 74%),
+    linear-gradient(180deg, transparent 10%, rgb(var(--glow) / .2) calc(100% - var(--floor)));
+}
+.top { grid-column: 1 / -1; z-index: 5; display: flex; gap: 8px 30px; padding: 24px max(24px, calc((100vw - 1240px) / 2)); }
+.top a { color: var(--dim); font-size: .95rem; padding: 6px 0; }
+.top a:hover { color: var(--text); text-decoration: none; }
+
+.words { z-index: 4; align-self: center; padding-inline-start: max(24px, calc((100vw - 1240px) / 2)); padding-bottom: calc(var(--floor) + 8vh); }
+.home h1 { font-size: clamp(4.6rem, 10.4vw, 9.4rem); line-height: .86; letter-spacing: -.02em; margin: 0; animation: none; }
+.home .h1-sub { font-family: var(--sans); font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 500; letter-spacing: 0; line-height: 1.3; margin-top: 24px; }
+.home .tagline { font-size: clamp(1.12rem, 1.5vw, 1.32rem); line-height: 1.6; max-width: 25em; margin: 14px 0 30px; color: var(--text); animation: none; }
+.home .cta-row { justify-content: flex-start; gap: 12px 26px; }
+.home .watch { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 500; padding: 12px 0; }
+.home .req { margin: 20px 0 0; font-size: .92rem; line-height: 1.7; max-width: none; color: var(--dim); text-align: start; }
+.home .req a { text-decoration: underline; text-underline-offset: 3px; }
+
+.scene { position: absolute; z-index: 1; inset: 0 auto var(--floor) 0; width: 56%; }
+.over { pointer-events: none; }
+.over button { pointer-events: auto; }
+.path { position: absolute; inset: 21% 0 0; width: 100%; height: 79%; overflow: visible; }
+.path path { fill: none; stroke: rgb(var(--glow) / .5); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: .1 11; vector-effect: non-scaling-stroke; }
+.hero[data-phase=night] .path path { stroke: rgb(162 149 127 / .3); }
+
+.phone { position: absolute; left: 50%; bottom: -9%; width: min(276px, 37vh); translate: -50% 0; border-radius: 30px; box-shadow: 0 0 0 1px #3a3226, 0 0 0 7px #0a0908, 0 0 0 8px #3a3226, 0 30px 80px rgb(0 0 0 / .6); background: var(--bg); }
+.phone img { width: 100%; height: auto; border-radius: 30px; }
+.phone .after { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; }
+.phone.done .after { opacity: 1; }
+.phone button { position: absolute; border: 0; background: none; padding: 0; cursor: pointer; }
+.press { left: 4.9%; width: 90.2%; top: 68.7%; height: 8.4%; border-radius: 12px; }
+.press::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgb(224 169 74 / .55); animation: ask 3.4s 2s infinite; }
+@keyframes ask { 0% { box-shadow: 0 0 0 0 rgb(224 169 74 / .55); } 36%, 100% { box-shadow: 0 0 0 16px rgb(224 169 74 / 0); } }
+.press:hover { background: rgb(255 255 255 / .14); }
+.undo { left: 5%; width: 18%; top: 32.2%; height: 7%; border-radius: 10px; }
+
+/* The one sun. Its place is the real one; only its breathing is ours. */
+.sun-one {
+  position: absolute; z-index: 1; width: var(--one); height: var(--one); padding: 0; border: 0; background: none; cursor: pointer;
+  left: calc(var(--x) * 100%); top: calc(100% - var(--y) * 79%); margin: calc(var(--one) / -2) 0 0 calc(var(--one) / -2);
+  border-radius: 50%; -webkit-tap-highlight-color: transparent;
+}
+.sun-one::before { content: ''; position: absolute; inset: -95%; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgb(var(--glow) / .5), rgb(var(--glow) / .14) 46%, transparent); }
+.sun-one .body { position: absolute; inset: -14%; animation: float 5.5s ease-in-out infinite alternate; }
+.sun-one img, .walker img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+@keyframes float { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+
+.hero[data-phase=day] .awake, .hero[data-phase=dawn] .dawn, .hero[data-phase=night] .asleep { opacity: 1; }
+.hero[data-phase=day] .is-blink .blink { opacity: 1; }
+.hero[data-phase=dawn] .sun-one { top: calc(100% + var(--one) * var(--sunk, .3)); }
+/* Asleep it lies on the hill, in front of the hill's edge, where it went down. */
+.hero[data-phase=night] .over { z-index: 3; }
+.hero[data-phase=night] .sun-one { left: 13%; top: calc(100% - var(--one) * .3); }
+.hero[data-phase=night] .sun-one::before { background: radial-gradient(closest-side, rgb(224 150 60 / .26), transparent); }
+.hero[data-phase=night] .body { transform-origin: 50% 94%; animation: sleep 4.6s ease-in-out infinite alternate; }
+@keyframes sleep { from { transform: scale(1, .97); } to { transform: scale(1.015, 1.03); } }
+.hero .is-joy .body img, .hero .is-woken .body img { opacity: 0 !important; }
+.hero .is-joy .body .joy, .hero .is-woken .body .dawn { opacity: 1 !important; }
+.sun-one.is-joy .body { animation: hop .62s cubic-bezier(.3, 0, .3, 1) 2 !important; }
+@keyframes hop { 0%, 100% { transform: scale(1.06, .92); } 45% { transform: translateY(-34%) rotate(-7deg) scale(.98, 1.05); } }
+
+.hill { pointer-events: none; position: absolute; z-index: 2; inset: auto 0 0; width: 100%; height: calc(var(--floor) + 5%); }
+.hill .ground { fill: var(--bg); }
+.hill .rim { fill: none; stroke: rgb(var(--glow) / .55); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.now { position: absolute; z-index: 4; bottom: 4.2%; inset-inline-start: max(24px, calc((100vw - 1240px) / 2)); margin: 0; color: var(--dim); font-size: 1rem; }
+.now b { color: var(--text); font-weight: 500; }
+
+.stars-field { position: absolute; z-index: 0; inset: 0 0 30%; opacity: 0; transition: opacity 1s; background:
+  radial-gradient(1.4px 1.4px at 12% 22%, #f0e9db, transparent), radial-gradient(1px 1px at 22% 48%, #f0e9dbaa, transparent),
+  radial-gradient(1.6px 1.6px at 31% 14%, #f3cf85, transparent), radial-gradient(1px 1px at 43% 34%, #f0e9dbbb, transparent),
+  radial-gradient(1.2px 1.2px at 52% 9%, #f0e9db, transparent), radial-gradient(1px 1px at 61% 27%, #f0e9db99, transparent),
+  radial-gradient(1.5px 1.5px at 73% 12%, #f0e9db, transparent), radial-gradient(1px 1px at 84% 20%, #f3cf85bb, transparent),
+  radial-gradient(1.3px 1.3px at 93% 41%, #f0e9dbcc, transparent), radial-gradient(1px 1px at 6% 61%, #f0e9db88, transparent); }
+.hero[data-phase=night] .stars-field { opacity: 1; }
+.hero[data-phase=dawn] .stars-field { opacity: .35; }
+
+/* ------------------------------------------------------------ one day */
+.day { padding: 110px 0 60px; background: linear-gradient(180deg, transparent, rgb(212 116 31 / .13) 9%, rgb(232 169 62 / .1) 30%, rgb(227 154 60 / .09) 58%, rgb(212 95 42 / .13) 72%, rgb(42 58 96 / .32) 86%, rgb(27 36 64 / .3) 94%, transparent); }
+.walk { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 56px; margin-top: 56px; }
+.track { position: relative; }
+.track::before { content: ''; position: absolute; inset: 0 auto 0 calc(50% - 1.5px); width: 3px; background: radial-gradient(circle, var(--dawn-deep) 1.4px, transparent 1.6px) 0 0 / 3px 12px; opacity: .7; }
+.walker { position: sticky; top: calc(50vh - 75px); display: block; width: 150px; height: 150px; }
+.walker::before { content: ''; position: absolute; inset: -40%; background: radial-gradient(closest-side, rgb(224 169 74 / .24), transparent); }
+.walker img { transition: opacity .3s; }
+.walker[data-pose=dawn] .dawn, .walker[data-pose=awake] .awake, .walker[data-pose=joy] .joy, .walker[data-pose=asleep] .asleep { opacity: 1; }
+.stops { list-style: none; margin: 0; padding: 0; }
+.stop { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px 70px; align-items: center; min-height: 300px; padding: 40px 0; }
+.stop.has-pic { grid-template-columns: minmax(0, 1fr) auto; }
+.when { font-family: var(--serif); font-weight: 700; font-size: clamp(2.2rem, 4.4vw, 3.6rem); line-height: 1.05; margin: 0 0 14px; color: var(--dawn); }
+.stop h3 { font-size: 1.32rem; font-weight: 600; margin: 0 0 8px; }
+.stop .say > p:last-child { margin: 0; color: var(--dim); max-width: 48ch; }
+.pic { display: flex; align-items: flex-start; }
+.crop { width: 244px; height: 392px; object-fit: cover; object-position: 50% 0; border-radius: 26px; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); box-shadow: inset 0 0 0 1px var(--line); border: 1px solid var(--line); }
+.crop.second { margin: 54px -92px 0 0; position: relative; }
+.pic:has(.second) .crop:first-child { opacity: .62; }
+
+/* ----------------------------------------------------- the quieter parts */
+.also { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 30px 60px; padding-block: 90px; }
+.also dl { margin: 0; }
+.also dl > div { padding: 24px 0; border-top: 1px solid var(--line); }
+.also dl > div:first-child { border-top: 0; padding-top: 6px; }
+.also dt { font-weight: 600; font-size: 1.2rem; margin-bottom: 4px; }
+.also dd { margin: 0; color: var(--dim); }
+
+.home .none { background: none; border: 0; padding: 0; border-radius: 0; }
+.home .none ul { display: flex; flex-wrap: wrap; gap: 2px 34px; margin: 26px 0 30px; padding: 0; }
+.home .none li { padding: 0; font-family: var(--serif); font-size: clamp(1.8rem, 4.8vw, 3.7rem); font-weight: 500; line-height: 1.3; color: var(--faint); text-decoration: line-through; text-decoration-color: var(--dawn); text-decoration-thickness: 3px; display: block; }
+.home .none li::before { display: none; }
+.home .none .after { max-width: 78ch; }
+
+.home .steps { grid-template-columns: repeat(3, 1fr); gap: 44px; max-width: none; margin-top: 40px; }
+.home .step { background: none; border: 0; padding: 0; display: block; }
+.home .step::before { all: unset; content: counter(step); font: 700 4.6rem/1 var(--serif); color: var(--dawn); display: block; margin-bottom: 12px; }
+
+.home .testers { background: none; border: 0; border-block: 1px solid var(--line); border-radius: 0; padding: 60px 0; box-shadow: none; }
+.home .testers .row { margin-top: 28px; }
+.home .testers .btn { background: transparent; color: var(--dawn); box-shadow: inset 0 0 0 1.5px var(--dawn-deep); }
+.home .testers .btn:hover { background: rgb(224 169 74 / .1); }
+.home .btn-ghost { border-radius: 20px; padding: 16px 28px; }
+.home .news { gap: 0 50px; background: none; border: 0; padding: 0; }
+.home .news-item { background: none; border: 0; border-radius: 0; padding: 10px 0; }
+.home .eyebrow { letter-spacing: 0; font-size: 1.25rem; font-family: var(--serif); color: var(--dawn); text-transform: none; }
+
+.home .faq { gap: 0; max-width: 900px; }
+.home details { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding-inline: 0; }
+.home summary { padding-inline: 0; font-size: 1.12rem; }
+
+/* Tomorrow: the page ends where the day does, with the sun asleep on its hill. */
+.home .closing { padding: 120px 0 0; background: linear-gradient(180deg, transparent, rgb(27 36 64 / .5)); }
+.home .closing-card { position: relative; overflow: hidden; background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0 24px 90px; max-width: none; text-align: center; }
+.home .closing-card::before { content: ''; position: absolute; z-index: 0; inset: 172px -12% -40%; border-radius: 50% 50% 0 0 / 34% 34% 0 0; background: var(--bg); border-top: 1.5px solid rgb(120 132 176 / .4); }
+.closing-sun { position: relative; z-index: 1; width: 230px; height: auto; margin: -12px auto 0; }
+.closing-words { position: relative; z-index: 1; padding-top: 34px; }
+.closing-words p { color: var(--dim); margin: 0 auto 24px; }
+.home footer { border: 0; }
+
+@media (max-width: 899px) {
+  .hero { display: block; min-height: 0; padding-bottom: 0; --floor: 74px; --one: 94px; }
+  .top { display: none; }
+  .words { padding: 30px 22px 0; }
+  .home h1 { font-size: clamp(4.6rem, 25vw, 7rem); }
+  .home .h1-sub { margin-top: 16px; }
+  .home .tagline { margin: 6px 0 18px; font-size: 1.06rem; }
+  .home .req { font-size: .82rem; line-height: 1.6; margin-top: 8px; }
+  .home .cta-row { flex-wrap: nowrap; gap: 16px; }
+  .home .cta-row .btn { padding: 15px 18px; font-size: 1.02rem; white-space: nowrap; }
+  .home .watch { white-space: nowrap; font-size: .98rem; }
+  .scene { position: relative; inset: auto; width: 100%; height: 380px; margin-bottom: var(--floor); }
+  .scene.over { position: absolute; inset: auto 0 var(--floor); margin: 0; }
+  .path { inset: 16% 0 0; height: 84%; }
+  .sun-one { top: calc(100% - var(--y) * 84%); }
+  .phone { width: 172px; bottom: -46px; border-radius: 22px; }
+  .phone img { border-radius: 22px; }
+  .hill { height: 110px; }
+  .now { inset-inline: 22px; bottom: 12px; font-size: .92rem; line-height: 1.5; }
+  .hero { background: radial-gradient(100% 300px at 50% calc(100% - 90px), rgb(var(--glow) / .3), transparent); }
+  .hero[data-phase=night] { background: radial-gradient(110% 340px at 50% calc(100% - 90px), rgb(var(--glow) / .4), transparent); }
+
+  .day { padding-top: 70px; }
+  .walk { grid-template-columns: 58px minmax(0, 1fr); gap: 0 16px; margin-top: 26px; }
+  .walker { width: 70px; height: 70px; margin-inline-start: -8px; top: 42vh; }
+  .stop, .stop.has-pic { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 34px 0; gap: 22px; }
+  .crop { width: 190px; height: 306px; border-radius: 20px; }
+  .crop.second { margin: 40px -84px 0 0; }
+  .also { grid-template-columns: 1fr; padding-block: 60px; }
+  .home .steps { grid-template-columns: 1fr; gap: 28px; }
+  .home .step { display: grid; grid-template-columns: 58px 1fr; align-items: start; }
+  .home .step::before { font-size: 3.4rem; }
+  .home .closing { padding-top: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sun-one .body, .press::after { animation: none !important; }
+}
+
+@media (min-width: 900px) { .home .reel { height: 290vh; } }
+
+/* The form sits on the page itself; only what is typed into has an edge. */
+.home .contact { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; max-width: 760px; }
+.home .kinds span { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 2px; margin-inline-end: 22px; font-size: 1.1rem; }
+.home .kinds input:checked + span { background: none; border-bottom-color: var(--dawn); }
+@media (max-width: 899px) { .hero[data-phase=night] .sun-one { left: 15%; top: calc(100% - var(--one) * .52); } }

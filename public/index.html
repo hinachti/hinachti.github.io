@@ -27,7 +27,8 @@
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" href="/fonts/heebo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=202612051605">
+<link rel="stylesheet" href="/site.css?v=202612301558">
+<link rel="stylesheet" href="/home.css?v=202612301558">
 <script>document.documentElement.className += ' js';</script>
 
 <script type="application/ld+json">
@@ -171,69 +172,72 @@
 }
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">דלג לתוכן</a>
 
 <!-- The reading position, drawn like the bar the app puts over the morning:
      how much of the window is behind you. -->
 <div class="progress" aria-hidden="true"><i></i></div>
 
-<!-- Daybreak. It warms as you read down the page, and it is the one clock the
-     rest of the motion is set by. -->
-<div class="sky" aria-hidden="true"></div>
+<!-- The sky of this minute over Jerusalem. home.js works out sunrise and sunset
+     and puts the sun where it is right now; without the script it is simply a
+     morning. Nothing here is replayed: the sun is a clock. -->
+<header class="hero" id="sky" data-phase="day">
+  <nav class="top" aria-label="בעמוד הזה">
+    <a href="#reel">איך זה עובד</a>
+    <a href="#day">יום עם הנחתי</a>
+    <a href="#install">התקנה</a>
+    <a href="#faq">שאלות</a>
+    <a href="#contact">כתבו לנו</a>
+  </nav>
 
-<header class="hero">
-  <svg class="arc" viewBox="0 0 760 240" aria-hidden="true" focusable="false">
-    <path d="M40 220 Q380 -10 720 220" fill="none" stroke="#b7822f" stroke-width="2"
-          stroke-linecap="round" stroke-dasharray="2 12" opacity="0.7"/>
-  </svg>
-  <div class="sun" aria-hidden="true"></div>
+  <div class="stars-field" aria-hidden="true"></div>
 
-  <div class="wrap">
-    <img class="applogo" src="/img/icon-192.png" width="108" height="108"
-         alt="האייקון של הנחתי: בית של תפילין עם האות שין">
-    <!-- The name stays the headline; the words under it are what people type
-         into Google, and a heading that is only the name tells it nothing. -->
+  <div class="words">
     <h1>הנחתי<span class="h1-sub">אפליקציה להנחת תפילין</span></h1>
     <p class="tagline">תזכורת אחת בבוקר, ודיווח בלחיצה. שלא יעבור עוד יום בלי שהנחת תפילין.</p>
-
-    <div class="pills">
-      <span class="pill"><span class="dot"></span>גרסה <b><bdi>2.0.2</bdi></b> · <bdi>2 בדצמבר 2026</bdi></span>
-      <span class="pill">בלי צורך באינטרנט</span>
-      <span class="pill">בלי פרסומות ובלי רישום</span>
+    <div class="cta-row">
+      <a class="btn" href="/hinachti-2.0.2.apk" id="download">הורדה לאנדרואיד <small><bdi dir="ltr">2.2 MB</bdi></small></a>
+      <!-- Without script this is simply a link to the file; with it, the film
+           opens over the page and nothing is fetched until it is asked for. -->
+      <a class="watch" href="/video/promo-16x9-1080.mp4" data-film>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>צפו בסרטון</a>
     </div>
+    <p class="req">חינם, בלי פרסומות ובלי רישום. לאנדרואיד 8 ומעלה.<br>
+      האפליקציה עדיין לא בחנות של גוגל, ולכן <a href="#install">מתקינים אותה מהקובץ הזה</a>.</p>
+  </div>
 
-    <div class="cta">
-      <div class="cta-row">
-        <a class="btn" href="/hinachti-2.0.2.apk" id="download">הורדה לאנדרואיד <small><bdi dir="ltr">2.2 MB</bdi></small></a>
-        <!-- Without script this is simply a link to the file; with it, the film
-             opens over the page and nothing is fetched until it is asked for. -->
-        <a class="btn-ghost watch" href="/video/promo-16x9-1080.mp4" data-film>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-          צפו בסרטון
-        </a>
-      </div>
-      <p class="req">
-        לאנדרואיד 8 ומעלה. האפליקציה עדיין לא בחנות של גוגל, ולכן מתקינים אותה מהקובץ הזה.
-        אנדרואיד יציג פעם אחת אזהרה על התקנה ממקור שאינו החנות, וזו האזהרה הרגילה על כל קובץ התקנה.
-        אחרי ההתקנה הראשונה, העדכונים מגיעים מתוך האפליקציה עצמה.
-      </p>
+  <div class="scene">
+    <svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d=""/></svg>
+    <div class="phone" id="try">
+      <img src="/img/morning.webp" srcset="/img/morning.webp 540w, /img/morning@2x.webp 1080w" sizes="290px" width="540" height="960"
+           alt="מסך הבוקר של הנחתי: השעה, שבעת הימים האחרונים, הזמן עד השקיעה וכפתור «הנחתי»">
+      <img class="after" src="/img/done.webp" srcset="/img/done.webp 540w, /img/done@2x.webp 1080w" sizes="290px" width="540" height="960"
+           alt="" aria-hidden="true">
+      <button class="press" type="button" aria-label="הנחתי, לנסות כאן"></button>
+      <button class="undo" type="button" aria-label="ביטול" hidden></button>
     </div>
   </div>
+  <div class="scene over">
+    <button class="sun-one" type="button" aria-label="השמש של הנחתי">
+      <span class="body">
+        <img class="awake" src="/sun/awake.webp" width="640" height="640" alt="">
+        <img class="blink" src="/sun/blink.webp" width="640" height="640" alt="">
+        <img class="dawn" src="/sun/dawn.webp" width="640" height="640" alt="">
+        <img class="joy" src="/sun/joy.webp" width="640" height="640" alt="">
+        <img class="asleep" src="/sun/asleep.webp" width="640" height="640" alt="">
+      </span>
+    </button>
+  </div>
+
+  <svg class="hill" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="ground" d="M0 62C220 20 470 8 720 26s470 70 720 40V200H0z"/>
+    <path class="rim" d="M0 62C220 20 470 8 720 26s470 70 720 40"/>
+  </svg>
+  <p class="now" id="now"><b>השמש כאן זזה בזמן אמת,</b> לפי השעה בירושלים.</p>
 </header>
 
 <main id="main">
-
-  <section class="wrap stats-band">
-    <div class="stats reveal">
-      <div class="stat"><b data-count="150">150</b><span>פרקי תהילים</span></div>
-      <div class="stat"><b data-count="378">378</b><span>הסברים לעליות</span></div>
-      <div class="stat"><b data-count="54">54</b><span>ערים בארץ ובעולם</span></div>
-      <div class="stat"><b data-count="3">3</b><span>נוסחים לסדר ההנחה</span></div>
-      <div class="stat"><b data-count="5">5</b><span>שפות ממשק</span></div>
-      <div class="stat"><b data-count="0">0</b><span>פרסומות</span></div>
-    </div>
-  </section>
 
   <!-- The app itself, moving. The frames are a real recording; the scroll is
        the play head. -->
@@ -271,194 +275,90 @@
     </div>
   </section>
 
-  <section class="wrap" id="updates">
-    <p class="eyebrow reveal">חדש בגרסה 2.0</p>
-    <div class="news reveal">
-      <div class="news-item"><b>לחיצה אחת</b><p>לוחצים «הנחתי» והיום נרשם מיד, ויש «ביטול» לרבע שעה. כשהאפליקציה היא מסך הבית שלך, וגם בכפתור שבווידג׳ט, היא עדיין שואלת קודם.</p></div>
-      <div class="news-item"><b>אחרי ההנחה</b><p>במסך הראשי מחכים תהילים של היום ופרשת השבוע.</p></div>
-      <div class="news-item"><b>לרפואה</b><p>בתהילים, תחת «לפי עניין»: קריאה מודרכת לרפואת חולה, עם שמו בתוך התפילה. השם נשאר בטלפון בלבד.</p></div>
+  <!-- What the app does, in the order a day meets it. The sun walks down the
+       dotted path beside the words: position: sticky does the walking, home.js
+       only changes its face. -->
+  <section class="day" id="day">
+    <div class="wrap">
+      <h2>יום עם הנחתי</h2>
+      <p class="lead">הכל מחושב במכשיר עצמו. אין שרת, ואין למי לשלוח.</p>
     </div>
-    <div class="faq reveal" style="margin-top: 22px">
-      <details>
-        <summary><span class="rel"><b>גרסה <bdi>2.0.2</bdi></b> <span class="rel-date">2 בדצמבר 2026</span></span></summary>
-        <div class="answer"><div><p>בתפריט, «סיור באפליקציה», «כתוב לנו», «ספר על זה לחבר» ו«אודות» עברו למטה, בקטן, והתפריט נפתח ישר על מה שמשתמשים בו כל יום. בדיקת העדכונים מזדהה עכשיו רק בשם האפליקציה, בלי פרטי הטלפון.</p></div></div>
-      </details>
-      <details>
-        <summary><span class="rel"><b>גרסה <bdi>2.0.1</bdi></b> <span class="rel-date">2 בדצמבר 2026</span></span></summary>
-        <div class="answer"><div><p>בתהילים, תחת «לפי עניין», «לרפואה» הוא עכשיו קריאה מודרכת לרפואת החולה: כותבים את שם החולה ושם אמו (ואם לא ידוע, שם האב), ומקבלים דף אחד מסודר עם הקדשת התפילה והשם, שישה פרקים שנהוג לקרוא לרפואה, פסוקי קי״ט לפי אותיות השם ו«קרע שטן», ותפילת «יהי רצון». השמות נשמרים רק בטלפון ולא נכנסים לגיבוי.</p></div></div>
-      </details>
-      <details>
-        <summary><span class="rel"><b>גרסה <bdi>2.0.0</bdi></b> <span class="rel-date">2 בדצמבר 2026</span></span></summary>
-        <div class="answer"><div><p>«הנחתי» נרשם בלחיצה אחת, בלי שאלת אישור, ואפשר לבטל במשך רבע שעה (בנעילת מסך הבית השאלה נשארת). אחרי ההנחה מחכים במסך תהילים של היום ופרשת השבוע. תהילים זוכר איפה עצרת, ולטקסטים יש גודל אות משלהם. בפרשה זמני השבת למעלה, ועלייה נפתחת ישר בטקסט. «זמני היום» בתפריט, «חזרה» מחזיר למקום שממנו באת, וההתראה סופרת לאחור עד השקיעה.</p></div></div>
-      </details>
-      <details>
-        <summary><span class="rel"><b>גרסה <bdi>1.8.7</bdi></b> <span class="rel-date">24 באוקטובר 2026</span></span></summary>
-        <div class="answer"><div><p>תיקונים קטנים: «ביטול» אחרי «הנחתי» מההתראה מחזיר גם את התזכורת לשעה שבחרת לדחות אליה, ומסך החסימה מציג רק אפליקציות שבחרת בעצמך.</p></div></div>
-      </details>
-      <details>
-        <summary><span class="rel"><b>גרסה <bdi>1.8.6</bdi></b> <span class="rel-date">17 באוקטובר 2026</span></span></summary>
-        <div class="answer"><div><p>«הנחתי» ישר מההתראה בלחיצה אחת, עם אפשרות לבטל. בתזכורת יש עכשיו גם «בעוד 30 דק׳». תזכורת חדשה להדלקת נרות בערב שבת וחג (מפעילים בהגדרות ← תזכורות). תהילים לפי החודש העברי, עם «המשך מהמקום שעצרת». ודף ווידג&#x27;טים בהגדרות שמוסיף אותם למסך הבית בלחיצה.</p></div></div>
-      </details>
+    <div class="wrap walk">
+      <div class="track" aria-hidden="true"><span class="walker" data-pose="dawn">
+        <img class="dawn" src="/sun/dawn.webp" width="640" height="640" alt="" loading="lazy"><img class="awake" src="/sun/awake.webp" width="640" height="640" alt="" loading="lazy"><img class="joy" src="/sun/joy.webp" width="640" height="640" alt="" loading="lazy"><img class="asleep" src="/sun/asleep.webp" width="640" height="640" alt="" loading="lazy"></span></div>
+      <ol class="stops">
+      <li class="stop" data-pose="dawn">
+        <div class="say"><p class="when">עם אור ראשון</p>
+          <h3>זמני היום, לפי המקום שלך</h3>
+          <p>תחילת זמן תפילין, הנץ החמה, השקיעה, צאת הכוכבים והדלקת הנרות, מחושבים על המכשיר לפי העיר שבחרת או לפי מיקום שהיא מזהה לבד. פס על מסך הבוקר מראה כמה זמן נשאר, ו«זמני היום» שבתפריט מראה את כל הזמנים יחד. 54 ערים בארץ ובעולם.</p></div>
+        
+      </li>
+      <li class="stop has-pic" data-pose="awake">
+        <div class="say"><p class="when">בבוקר</p>
+          <h3>תזכורת, ודיווח בלחיצה</h3>
+          <p>בשעה שתבחר מגיעה התראה שסופרת לאחור עד סוף זמן ההנחה. לוחצים «הנחתי», בהתראה עצמה או באפליקציה, והיום נרשם מיד. לחצת בטעות? יש «ביטול» לרבע שעה. אין בדיקה ואין מי שבודק, רק תזכורת שביקשת לקבל.</p></div>
+        <div class="pic"><img class="crop" src="/img/done.webp" srcset="/img/done.webp 540w, /img/done@2x.webp 1080w" sizes="280px" width="540" height="960" loading="lazy" decoding="async" alt="אותו מסך אחרי לחיצה אחת: «הונח היום · 5 ימים ברצף» עם «ביטול», השמש על מסלול היום, ומתחת תהילים ופרשת השבוע"></div>
+      </li>
+      <li class="stop has-pic" data-pose="awake">
+        <div class="say"><p class="when">בזמן ההנחה</p>
+          <h3>סדר ההנחה, בשלושה נוסחים</h3>
+          <p>לשם ייחוד, הברכות, וארשתיך ושמע ישראל, בניקוד מלא ובגודל אותיות שתבחר. אשכנז, ספרד ועדות המזרח, וחב״ד. <a href="/seder-hanachat-tefillin/">סדר הנחת תפילין המלא&nbsp;←</a></p></div>
+        <div class="pic"><img class="crop" src="/img/order.webp" srcset="/img/order.webp 540w, /img/order@2x.webp 1080w" sizes="280px" width="540" height="960" loading="lazy" decoding="async" alt="סדר הנחת תפילין: בחירת נוסח אשכנז, ספרד או חב״ד, הברכות בניקוד מלא, וכפתור לגודל האותיות"></div>
+      </li>
+      <li class="stop has-pic" data-pose="joy">
+        <div class="say"><p class="when">אחרי «הנחתי»</p>
+          <h3>תהילים</h3>
+          <p>כל 150 הפרקים, מנוקדים: לפי ימי השבוע, לפי ימי החודש, לפי עניין, או פשוט לפי מספר הפרק. החלוקה של היום מחכה למעלה, האפליקציה זוכרת איפה עצרת, ואפשר לבחור את גודל האותיות. ב«לפי עניין» יש «לרפואה»: קריאה מודרכת לרפואת חולה, והשם שכתבת נשאר בטלפון בלבד.</p></div>
+        <div class="pic"><img class="crop" src="/img/psalms.webp" srcset="/img/psalms.webp 540w, /img/psalms@2x.webp 1080w" sizes="280px" width="540" height="960" loading="lazy" decoding="async" alt="תהילים: החלוקה של היום למעלה, ארבע דרכים לקרוא (כל הפרקים, לפי השבוע, לפי החודש, לפי עניין) ורשימת הפרקים"><img class="crop second" src="/img/psalm.webp" srcset="/img/psalm.webp 540w, /img/psalm@2x.webp 1080w" sizes="280px" width="540" height="960" loading="lazy" decoding="async" alt="תהילים פרק כג בניקוד מלא, פסוק בכל שורה, עם בחירת גודל האותיות"></div>
+      </li>
+      <li class="stop has-pic" data-pose="awake">
+        <div class="say"><p class="when">לקראת שבת</p>
+          <h3>פרשת השבוע, עם הסבר</h3>
+          <p>הטקסט המלא, ולצד כל עלייה הסבר קצר בעברית של ימינו: מה בעצם קורה שם. שבעה הסברים לכל פרשה, 378 בסך הכל. מתחת לשם הפרשה: זמני הדלקת הנרות וצאת השבת. ואחרי «הנחתי», הפרשה והתהילים מחכים במסך הראשי של האפליקציה.</p></div>
+        <div class="pic"><img class="crop" src="/img/parsha.webp" srcset="/img/parsha.webp 540w, /img/parsha@2x.webp 1080w" sizes="280px" width="540" height="960" loading="lazy" decoding="async" alt="פרשת השבוע: שם הפרשה, זמני הדלקת הנרות וצאת השבת, והסבר קצר בעברית של ימינו לכל עלייה"></div>
+      </li>
+      <li class="stop" data-pose="awake">
+        <div class="say"><p class="when">בצהריים</p>
+          <h3>ואם הבוקר ברח</h3>
+          <p>יש תזכורת צהריים, ותזכורת אחרונה שעה לפני שהזמן נגמר.</p></div>
+        
+      </li>
+      <li class="stop has-pic" data-pose="dawn">
+        <div class="say"><p class="when">בסוף היום</p>
+          <h3>לוח שנה והיסטוריה</h3>
+          <p>חודש לועזי ועברי יחד, עם החגים, ועם הימים שהנחת ושלא. הקשה על יום מראה מה היה בו, ואפשר לתקן יום שעבר. ב«ההיסטוריה שלי»: הרצף, 30 הימים האחרונים, ואפשרות לשתף את הרצף.</p></div>
+        <div class="pic"><img class="crop" src="/img/calendar.webp" srcset="/img/calendar.webp 540w, /img/calendar@2x.webp 1080w" sizes="280px" width="540" height="960" loading="lazy" decoding="async" alt="לוח שנה עם התאריך העברי בכל יום: ימים שהונח מסומנים ב־✓, יום שלא הונח ב־✕, ושבתות וחגים בקו"><img class="crop second" src="/img/history.webp" srcset="/img/history.webp 540w, /img/history@2x.webp 1080w" sizes="280px" width="540" height="960" loading="lazy" decoding="async" alt="ההיסטוריה שלי: ימים ברצף, כמה הונח וכמה פוספס, כפתור «שתף את הרצף» ורשימת 30 הימים האחרונים"></div>
+      </li>
+      <li class="stop" data-pose="asleep">
+        <div class="say"><p class="when">בלילה</p>
+          <h3>קריאת שמע שעל המיטה</h3>
+          <p>בניקוד, בארבעה נוסחים: אשכנז, ספרד, עדות המזרח וחב״ד. ואם תרצה, תזכורת ערב שפותחת את הנוסח, בכל ערב חוץ מליל שבת וליל חג.</p></div>
+        
+      </li>
+      <li class="stop" data-pose="asleep">
+        <div class="say"><p class="when">בשבת ובחג</p>
+          <h3>יודעת מתי לא מניחים</h3>
+          <p>שבתות, ימים טובים ותשעה באב. בחול המועד היא שואלת אותך פעם אחת, כי המנהג שונה מקהילה לקהילה, ומכבדת את התשובה. <a href="/zman-hanachat-tefillin/">זמן הנחת תפילין&nbsp;←</a></p></div>
+        
+      </li>
+      </ol>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2 class="reveal">איך זה נראה</h2>
-      <p class="lead reveal">תשעה מסכים מתוך האפליקציה. אפשר לגרור הצידה.</p>
-    </div>
-    <div class="wrap">
-      <div class="gallery">
-        <!-- Right to left: the earlier screens are on the right, the later
-             ones on the left, and each arrow points at what it brings in. -->
-        <button class="nav prev" type="button" aria-label="המסכים הקודמים" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-        <div class="shots" id="shots" tabindex="0" role="group" aria-label="צילומי מסך מהאפליקציה">
-          <figure class="shot">
-        <img src="/img/morning.webp" srcset="/img/morning.webp 540w, /img/morning@2x.webp 1080w"
-             sizes="232px" width="232" height="412" loading="lazy" decoding="async"
-             alt="מסך הבוקר: השעה, שבעת הימים האחרונים, הזמן שנותר עד השקיעה וכפתור «הנחתי»">
-        <figcaption>הבוקר</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/img/done.webp" srcset="/img/done.webp 540w, /img/done@2x.webp 1080w"
-             sizes="232px" width="232" height="412" loading="lazy" decoding="async"
-             alt="אותו מסך אחרי לחיצה אחת: «הונח היום · 5 ימים ברצף» עם «ביטול», השמש על מסלול היום, ומתחת תהילים ופרשת השבוע">
-        <figcaption>אחרי הדיווח</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/img/order.webp" srcset="/img/order.webp 540w, /img/order@2x.webp 1080w"
-             sizes="232px" width="232" height="412" loading="lazy" decoding="async"
-             alt="סדר הנחת תפילין: בחירת נוסח אשכנז, ספרד או חב״ד, הברכות בניקוד מלא, וכפתור לגודל האותיות">
-        <figcaption>סדר ההנחה</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/img/parsha.webp" srcset="/img/parsha.webp 540w, /img/parsha@2x.webp 1080w"
-             sizes="232px" width="232" height="412" loading="lazy" decoding="async"
-             alt="פרשת השבוע: שם הפרשה, זמני הדלקת הנרות וצאת השבת, והסבר קצר בעברית של ימינו לכל עלייה">
-        <figcaption>פרשת השבוע</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/img/calendar.webp" srcset="/img/calendar.webp 540w, /img/calendar@2x.webp 1080w"
-             sizes="232px" width="232" height="412" loading="lazy" decoding="async"
-             alt="לוח שנה עם התאריך העברי בכל יום: ימים שהונח מסומנים ב־✓, יום שלא הונח ב־✕, ושבתות וחגים בקו">
-        <figcaption>לוח השנה</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/img/history.webp" srcset="/img/history.webp 540w, /img/history@2x.webp 1080w"
-             sizes="232px" width="232" height="412" loading="lazy" decoding="async"
-             alt="ההיסטוריה שלי: ימים ברצף, כמה הונח וכמה פוספס, כפתור «שתף את הרצף» ורשימת 30 הימים האחרונים">
-        <figcaption>ההיסטוריה שלי</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/img/psalms.webp" srcset="/img/psalms.webp 540w, /img/psalms@2x.webp 1080w"
-             sizes="232px" width="232" height="412" loading="lazy" decoding="async"
-             alt="תהילים: החלוקה של היום למעלה, ארבע דרכים לקרוא (כל הפרקים, לפי השבוע, לפי החודש, לפי עניין) ורשימת הפרקים">
-        <figcaption>תהילים</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/img/refuah.webp" srcset="/img/refuah.webp 540w, /img/refuah@2x.webp 1080w"
-             sizes="232px" width="232" height="412" loading="lazy" decoding="async"
-             alt="תהילים לרפואה: קריאה מודרכת לרפואת חולה, עם שמו בתוך התפילה ופסוקים לפי אותיות השם">
-        <figcaption>לרפואה</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/img/psalm.webp" srcset="/img/psalm.webp 540w, /img/psalm@2x.webp 1080w"
-             sizes="232px" width="232" height="412" loading="lazy" decoding="async"
-             alt="תהילים פרק כג בניקוד מלא, פסוק בכל שורה, עם בחירת גודל האותיות">
-        <figcaption>פרק מנוקד</figcaption>
-      </figure>
-        </div>
-        <button class="nav next" type="button" aria-label="המסכים הבאים" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-      </div>
+  <section class="wrap also">
+    <h2>ובכל שעה</h2>
+    <div class="also-body">
+      <dl>
+        <div><dt>וידג׳ט, ונעילה אם תרצה</dt><dd>חמישה וידג׳טים למסך הבית: הזמן שנותר, הרצף, השבוע האחרון, זמני היום וכפתור «הנחתי». ואם תבחר בכך, האפליקציה יכולה להיות מסך הבית שלך ולהיפתח רק אחרי שדיווחת, או לחסום רק אפליקציות שבחרת עד הדיווח. הנעילה והחסימה כבויות כברירת מחדל, והפיכות בכל רגע.</dd></div>
+        <div><dt>ההיסטוריה שלך נשמרת</dt><dd>גיבוי לחשבון Google של הטלפון, תיקיית גיבוי שנכתבת אחרי כל שינוי, וייצוא לקובץ שאתה שומר בעצמך. גם התקנה מחדש לא מוחקת את הרצף.</dd></div>
+        <div><dt>בעברית, ובעוד ארבע שפות</dt><dd>התפריטים, הכפתורים וההגדרות בעברית, באנגלית, ברוסית, בצרפתית או בספרדית. התפילות, התהילים, הפרשה וההסברים לעליות נשארים בעברית בכל שפה.</dd></div>
+        <div><dt>נוחה לקריאה</dt><dd>גודל טקסט בחמש דרגות, ערכת צבעים לעיוורון צבעים, ניגודיות גבוהה והפחתת תנועה. כל סטטוס מסומן גם בסמל, לא רק בצבע.</dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="wrap">
-    <h2 class="reveal">מה היא עושה</h2>
-    <p class="lead reveal">הכל מחושב במכשיר עצמו. אין שרת, ואין למי לשלוח.</p>
-    <div class="grid">
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-2 9-2 9h16s-2-2-2-9"/><path d="M10.5 21a2 2 0 0 0 3 0"/></svg>
-        <h3>תזכורת, ודיווח בלחיצה</h3>
-        <p>בשעה שתבחר מגיעה התראה שסופרת לאחור עד סוף זמן ההנחה. לוחצים «הנחתי», בהתראה עצמה או באפליקציה, והיום נרשם מיד. לחצת בטעות? יש «ביטול» לרבע שעה. ואם הבוקר ברח, יש תזכורת צהריים, ותזכורת אחרונה שעה לפני שהזמן נגמר. אין בדיקה ואין מי שבודק, רק תזכורת שביקשת לקבל.</p>
-      </div>
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
-        <h3>זמני היום, לפי המקום שלך</h3>
-        <p>תחילת זמן תפילין, הנץ החמה, השקיעה, צאת הכוכבים והדלקת הנרות, מחושבים על המכשיר לפי העיר שבחרת או לפי מיקום שהיא מזהה לבד. פס על מסך הבוקר מראה כמה זמן נשאר, ו«זמני היום» שבתפריט מראה את כל הזמנים יחד.</p>
-      </div>
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
-        <h3>יודעת מתי לא מניחים</h3>
-        <p>שבתות, ימים טובים ותשעה באב. בחול המועד היא שואלת אותך פעם אחת, כי המנהג שונה מקהילה לקהילה, ומכבדת את התשובה. <a href="/zman-hanachat-tefillin/">זמן הנחת תפילין&nbsp;←</a></p>
-      </div>
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V21h15"/></svg>
-        <h3>סדר ההנחה, בשלושה נוסחים</h3>
-        <p>לשם ייחוד, הברכות, וארשתיך ושמע ישראל, בניקוד מלא ובגודל אותיות שתבחר. אשכנז, ספרד ועדות המזרח, וחב״ד. <a href="/seder-hanachat-tefillin/">סדר הנחת תפילין המלא&nbsp;←</a></p>
-      </div>
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-2-5-2.5-8-2v13c3-.5 6 0 8 2 2-2 5-2.5 8-2V5c-3-.5-6 0-8 2z"/><path d="M12 7v13"/></svg>
-        <h3>פרשת השבוע, עם הסבר</h3>
-        <p>הטקסט המלא, ולצד כל עלייה הסבר קצר בעברית של ימינו: מה בעצם קורה שם. שבעה הסברים לכל פרשה, 378 בסך הכל. מתחת לשם הפרשה: זמני הדלקת הנרות וצאת השבת. ואחרי «הנחתי», הפרשה והתהילים מחכים במסך הראשי של האפליקציה.</p>
-      </div>
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
-        <h3>תהילים</h3>
-        <p>כל 150 הפרקים, מנוקדים: לפי ימי השבוע, לפי ימי החודש, לפי עניין, או פשוט לפי מספר הפרק. החלוקה של היום מחכה למעלה, האפליקציה זוכרת איפה עצרת, ואפשר לבחור את גודל האותיות. ב«לפי עניין» יש «לרפואה»: קריאה מודרכת לרפואת חולה, והשם שכתבת נשאר בטלפון בלבד.</p>
-      </div>
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 4-6 5 4"/><path d="M3 21h18"/></svg>
-        <h3>לוח שנה והיסטוריה</h3>
-        <p>חודש לועזי ועברי יחד, עם החגים, ועם הימים שהנחת ושלא. הקשה על יום מראה מה היה בו, ואפשר לתקן יום שעבר. ב«ההיסטוריה שלי»: הרצף, 30 הימים האחרונים, ואפשרות לשתף את הרצף.</p>
-      </div>
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M10 6h4"/><path d="M8 12h8M8 16h5"/></svg>
-        <h3>וידג׳ט, ונעילה אם תרצה</h3>
-        <p>חמישה וידג׳טים למסך הבית: הזמן שנותר, הרצף, השבוע האחרון, זמני היום וכפתור «הנחתי». ואם תבחר בכך, האפליקציה יכולה להיות מסך הבית שלך ולהיפתח רק אחרי שדיווחת, או לחסום רק אפליקציות שבחרת עד הדיווח. הנעילה והחסימה כבויות כברירת מחדל, והפיכות בכל רגע.</p>
-      </div>
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
-        <h3>ההיסטוריה שלך נשמרת</h3>
-        <p>גיבוי לחשבון Google של הטלפון, תיקיית גיבוי שנכתבת אחרי כל שינוי, וייצוא לקובץ שאתה שומר בעצמך. גם התקנה מחדש לא מוחקת את הרצף.</p>
-      </div>
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        <h3>קריאת שמע שעל המיטה</h3>
-        <p>בניקוד, בארבעה נוסחים: אשכנז, ספרד, עדות המזרח וחב״ד. ואם תרצה, תזכורת ערב שפותחת את הנוסח, בכל ערב חוץ מליל שבת וליל חג.</p>
-      </div>
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
-        <h3>בעברית, ובעוד ארבע שפות</h3>
-        <p>התפריטים, הכפתורים וההגדרות בעברית, באנגלית, ברוסית, בצרפתית או בספרדית. התפילות, התהילים, הפרשה וההסברים לעליות נשארים בעברית בכל שפה.</p>
-      </div>
-
-      <div class="card reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        <h3>נוחה לקריאה</h3>
-        <p>גודל טקסט בחמש דרגות, ערכת צבעים לעיוורון צבעים, ניגודיות גבוהה והפחתת תנועה. כל סטטוס מסומן גם בסמל, לא רק בצבע.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="none reveal">
+    <div class="none">
       <h2>ומה אין כאן</h2>
       <ul>
         <li>פרסומות</li>
@@ -481,9 +381,10 @@
     </div>
   </section>
 
-  <section class="wrap">
-    <h2 class="reveal">התקנה בשלושה צעדים</h2>
-    <p class="lead reveal">לוקח פחות מדקה.</p>
+  <section class="wrap" id="install">
+    <h2>התקנה בשלושה צעדים</h2>
+    <p class="lead">לוקח פחות מדקה. אנדרואיד יציג פעם אחת אזהרה על התקנה ממקור שאינו החנות, וזו האזהרה
+      הרגילה על כל קובץ התקנה. אחרי ההתקנה הראשונה, העדכונים מגיעים מתוך האפליקציה עצמה.</p>
     <div class="steps">
       <div class="step reveal"><p><b>מורידים את הקובץ.</b> לוחצים על כפתור ההורדה. הדפדפן ישאל אם להמשיך, כי זה קובץ התקנה.</p></div>
       <div class="step reveal"><p><b>פותחים אותו.</b> אנדרואיד יבקש פעם אחת אישור להתקין מהדפדפן. מאשרים, וחוזרים.</p></div>
@@ -516,8 +417,39 @@
     </div>
   </section>
 
-  <section class="wrap">
-    <h2 class="reveal">שאלות ותשובות</h2>
+  <section class="wrap" id="updates">
+    <p class="eyebrow reveal">חדש בגרסה 2.0</p>
+    <div class="news reveal">
+      <div class="news-item"><b>לחיצה אחת</b><p>לוחצים «הנחתי» והיום נרשם מיד, ויש «ביטול» לרבע שעה. כשהאפליקציה היא מסך הבית שלך, וגם בכפתור שבווידג׳ט, היא עדיין שואלת קודם.</p></div>
+      <div class="news-item"><b>אחרי ההנחה</b><p>במסך הראשי מחכים תהילים של היום ופרשת השבוע.</p></div>
+      <div class="news-item"><b>לרפואה</b><p>בתהילים, תחת «לפי עניין»: קריאה מודרכת לרפואת חולה, עם שמו בתוך התפילה. השם נשאר בטלפון בלבד.</p></div>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary><span class="rel"><b>גרסה <bdi>2.0.2</bdi></b> <span class="rel-date">2 בדצמבר 2026</span></span></summary>
+        <div class="answer"><div><p>בתפריט, «סיור באפליקציה», «כתוב לנו», «ספר על זה לחבר» ו«אודות» עברו למטה, בקטן, והתפריט נפתח ישר על מה שמשתמשים בו כל יום. בדיקת העדכונים מזדהה עכשיו רק בשם האפליקציה, בלי פרטי הטלפון.</p></div></div>
+      </details>
+      <details>
+        <summary><span class="rel"><b>גרסה <bdi>2.0.1</bdi></b> <span class="rel-date">2 בדצמבר 2026</span></span></summary>
+        <div class="answer"><div><p>בתהילים, תחת «לפי עניין», «לרפואה» הוא עכשיו קריאה מודרכת לרפואת החולה: כותבים את שם החולה ושם אמו (ואם לא ידוע, שם האב), ומקבלים דף אחד מסודר עם הקדשת התפילה והשם, שישה פרקים שנהוג לקרוא לרפואה, פסוקי קי״ט לפי אותיות השם ו«קרע שטן», ותפילת «יהי רצון». השמות נשמרים רק בטלפון ולא נכנסים לגיבוי.</p></div></div>
+      </details>
+      <details>
+        <summary><span class="rel"><b>גרסה <bdi>2.0.0</bdi></b> <span class="rel-date">2 בדצמבר 2026</span></span></summary>
+        <div class="answer"><div><p>«הנחתי» נרשם בלחיצה אחת, בלי שאלת אישור, ואפשר לבטל במשך רבע שעה (בנעילת מסך הבית השאלה נשארת). אחרי ההנחה מחכים במסך תהילים של היום ופרשת השבוע. תהילים זוכר איפה עצרת, ולטקסטים יש גודל אות משלהם. בפרשה זמני השבת למעלה, ועלייה נפתחת ישר בטקסט. «זמני היום» בתפריט, «חזרה» מחזיר למקום שממנו באת, וההתראה סופרת לאחור עד השקיעה.</p></div></div>
+      </details>
+      <details>
+        <summary><span class="rel"><b>גרסה <bdi>1.8.7</bdi></b> <span class="rel-date">24 באוקטובר 2026</span></span></summary>
+        <div class="answer"><div><p>תיקונים קטנים: «ביטול» אחרי «הנחתי» מההתראה מחזיר גם את התזכורת לשעה שבחרת לדחות אליה, ומסך החסימה מציג רק אפליקציות שבחרת בעצמך.</p></div></div>
+      </details>
+      <details>
+        <summary><span class="rel"><b>גרסה <bdi>1.8.6</bdi></b> <span class="rel-date">17 באוקטובר 2026</span></span></summary>
+        <div class="answer"><div><p>«הנחתי» ישר מההתראה בלחיצה אחת, עם אפשרות לבטל. בתזכורת יש עכשיו גם «בעוד 30 דק׳». תזכורת חדשה להדלקת נרות בערב שבת וחג (מפעילים בהגדרות ← תזכורות). תהילים לפי החודש העברי, עם «המשך מהמקום שעצרת». ודף ווידג&#x27;טים בהגדרות שמוסיף אותם למסך הבית בלחיצה.</p></div></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap" id="faq">
+    <h2>שאלות ותשובות</h2>
     <div class="faq">
       <details>
         <summary>האם האפליקציה בחינם?</summary>
@@ -661,13 +593,15 @@
 
   <!-- Whoever read down to here is the one most ready to install, so the page
        ends with the same button it opened with rather than a footer link. -->
-  <section class="wrap closing">
-    <div class="closing-card reveal">
-      <img src="/img/icon-192.png" width="72" height="72" alt="" class="closing-icon">
-      <h2>מתחילים מחר בבוקר</h2>
-      <p>תזכורת אחת, לחיצה אחת, ושום דבר מעבר לזה.</p>
-      <a class="btn" href="/hinachti-2.0.2.apk">הורדה לאנדרואיד <small><bdi dir="ltr">2.2 MB</bdi></small></a>
-      <p class="closing-note">לאנדרואיד 8 ומעלה · חינם · בלי פרסומות</p>
+  <section class="closing">
+    <div class="closing-card">
+      <img src="/sun/asleep.webp" width="640" height="640" alt="השמש של הנחתי ישנה על הגבעה" class="closing-sun" loading="lazy">
+      <div class="closing-words">
+        <h2>מתחילים מחר בבוקר</h2>
+        <p>תזכורת אחת, לחיצה אחת, ושום דבר מעבר לזה.</p>
+        <a class="btn" href="/hinachti-2.0.2.apk">הורדה לאנדרואיד <small><bdi dir="ltr">2.2 MB</bdi></small></a>
+        <p class="closing-note">לאנדרואיד 8 ומעלה · חינם · בלי פרסומות</p>
+      </div>
     </div>
   </section>
 
@@ -681,6 +615,8 @@
       <a href="/privacy/">מדיניות פרטיות</a>
       <span>·</span>
       <a href="#contact">צרו קשר</a>
+      <span>·</span>
+      <a href="https://yamprojects.github.io/" rel="noopener">YAM PROJECTS</a>
     </nav>
     <p class="colophon colophon-meta">
       <b>הנחתי 2.0.2</b>
@@ -711,6 +647,7 @@
          data-tall="/video/promo-9x16-{q}.mp4" data-tall-poster="/video/promo-9x16.jpg"></video>
 </dialog>
 
-<script src="/site.js?v=202612051605" defer></script>
+<script src="/home.js?v=202612301558" defer></script>
+<script src="/site.js?v=202612301558" defer></script>
 </body>
 </html>
